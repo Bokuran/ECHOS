@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { createState, step, upgrade, upgradeCost, progress, RECIPES, type Kind, type State } from './rules';
+import { createState, step, upgrade, upgradeCost, canUpgrade, progress, RECIPES, RESOURCES, RESOURCE_NAMES, EXPEDITIONS, RESUPPLY_RESERVE, recipeCost, idleReason, expeditionBlockReason, sendExpedition, type Resource, type Kind, type State } from './rules';
 import './style.css';
 const W=640,H=360;
 let state:State=createState();
@@ -64,11 +64,40 @@ class ForgeScene extends Phaser.Scene {
     person(g,sx,268,0x617b85,s.phase==='stock',t,true,s.phase==='forge');if(s.phase==='stock')item(g,s.kind,sx+20,233,.65);
     s.shelf.forEach((v,i)=>item(g,v.kind,424+(i%3)*38,126+Math.floor(i/3)*53,.8));
     const customers=[...s.customers].sort((a,b)=>a.slot-b.slot);customers.forEach((c,i)=>{const y=300+c.slot*11;person(g,c.x,y,palette[c.id%palette.length],c.stage!=='browse',t+c.id);if(c.bought&&c.stage==='leave')item(g,c.kind,c.x+20,y-25,.5);const l=this.labels[i];l.setPosition(c.x,y-81).setText(c.stage==='browse'?'Ищет '+names[c.kind]:c.bought?'+ Покупка':'').setVisible(true);});this.labels.slice(customers.length).forEach(l=>l.setVisible(false));
+    if(s.expedition){
+      const route=EXPEDITIONS[s.expedition.resource],q=1-s.expedition.remaining/route.duration;
+      if(q<.18||q>.82){const returning=q>.82;const travel=returning?(q-.82)/.18:q/.18;const ex=returning?655-travel*100:555+travel*100;
+        person(g,ex,347,0x897e56,true,t+.3);person(g,ex-22,344,0x637b58,true,t+.9);
+        if(returning){fill(g,0x92704a,ex-5,315,14,13);fill(g,0xc0a575,ex-4,316,12,4);}
+      }
+    }
     if(s.saleFlash>0)ellipse(g,0xffd181,461,232,140,51,.13*s.saleFlash);
     if(_time-this.lastHud>200){renderUI();this.lastHud=_time;}
   }
 }
-function renderUI(){const s=state;el('wallet').innerHTML=[['Золото',s.gold],['Продано',s.sold],['Репутация',s.reputation],['Ур. кузницы',s.level]].map(([k,v])=>`<div class="stat"><small>${k}</small><b>${v}</b></div>`).join('');el('status').textContent=(s.paused?'Пауза · ':'')+phases[s.phase]+(s.phase==='idle'?'':' · '+RECIPES[s.kind].name+' · '+Math.floor(progress(s)*100)+'%');el('progress').style.width=`${progress(s)*100}%`;el('count').textContent=`${s.shelf.length}/6`;el('shelf').innerHTML=s.shelf.length?s.shelf.map(i=>`<div class="item"><span class="ico">${RECIPES[i.kind].icon}</span><div><b>${RECIPES[i.kind].name}</b><small>На продажу</small></div><span class="price">${i.price} ◈</span></div>`).join(''):'<div class="empty">Витрина пуста. Кузнец готовит новый товар.</div>';el('customers').innerHTML=s.customers.length?s.customers.map(c=>`<div class="person"><div><b>${c.name}</b><small>${c.stage==='enter'?'Входит':c.stage==='browse'?'Ищет '+names[c.kind]:c.bought?'Уходит с покупкой':'Уходит без покупки'} · ${c.budget} ◈</small></div></div>`).join(''):'<div class="empty">Ждём посетителей.</div>';el('log').innerHTML=s.logs.map(l=>`<p>${l}</p>`).join('');el('pause').textContent=s.paused?'Продолжить':'Пауза';const up=el('upgrade') as HTMLButtonElement;up.disabled=s.gold<upgradeCost(s)+12||s.level>=5;up.textContent=s.level>=5?'Макс. уровень':`Улучшить · ${upgradeCost(s)} ◈`;el('debug').textContent=`Создано: ${s.crafted} · Первая продажа: ${s.firstSale===null?'—':s.firstSale.toFixed(1)+' с'}`;document.querySelectorAll<HTMLButtonElement>('[data-speed]').forEach(b=>b.classList.toggle('active',Number(b.dataset.speed)===s.speed));document.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach(b=>b.classList.toggle('active',b.dataset.kind===s.selection));}
-document.querySelectorAll<HTMLButtonElement>('[data-speed]').forEach(b=>b.onclick=()=>{state.speed=Number(b.dataset.speed);renderUI();});document.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach(b=>b.onclick=()=>{state.selection=b.dataset.kind as Kind|'auto';renderUI();});el('pause').onclick=()=>{state.paused=!state.paused;renderUI();};el('upgrade').onclick=()=>{if(state.level<5&&state.gold>=upgradeCost(state)+12)upgrade(state);renderUI();};el('reset').onclick=()=>{state=createState();renderUI();};
+const resourceIcons:Record<Resource,string>={wood:'🪵',leather:'▧',ore:'◆'};
+function initExpeditionUI(){
+  el('materials').innerHTML=RESOURCES.map(k=>`<div class="material" id="material-${k}"><small>${resourceIcons[k]} ${RESOURCE_NAMES[k]}</small><b id="amount-${k}">0</b></div>`).join('');
+  el('routes').innerHTML=RESOURCES.map(k=>{const r=EXPEDITIONS[k];return `<article class="route-card" id="route-${k}"><b>${r.icon} ${r.name}</b><small>+${r.reward} ${RESOURCE_NAMES[k].toLowerCase()} · ${r.duration} с</small><button data-expedition="${k}">Отправить · ${r.cost} ◈</button><div class="route-note" id="note-${k}"></div></article>`;}).join('');
+  document.querySelectorAll<HTMLButtonElement>('[data-expedition]').forEach(b=>b.onclick=()=>{sendExpedition(state,b.dataset.expedition as Resource);renderUI();});
+}
+function renderSupply(){
+  const s=state;const trip=s.expedition;
+  for(const k of RESOURCES){
+    el('amount-'+k).textContent=String(s.materials[k]);el('material-'+k).classList.toggle('empty-stock',s.materials[k]===0);
+    const r=EXPEDITIONS[k],reason=expeditionBlockReason(s,k),b=document.querySelector<HTMLButtonElement>(`[data-expedition="${k}"]`)!;
+    b.disabled=reason!==null;b.textContent=trip?.resource===k?'В пути…':`Отправить · ${r.cost} ◈`;
+    el('route-'+k).classList.toggle('active-route',trip?.resource===k);el('note-'+k).textContent=trip?.resource===k?'Отряд собирает материалы':reason??'';
+  }
+  el('trip-count').textContent=`Вылазок: ${s.completedTrips}`;
+  el('trip-status').textContent=trip?`${EXPEDITIONS[trip.resource].crew} · возвращение через ${Math.max(1,Math.ceil(trip.remaining))} с`:'Отряд свободен. Выбери маршрут.';
+  el('trip-progress').style.width=trip?`${100*(1-trip.remaining/EXPEDITIONS[trip.resource].duration)}%`:'0%';
+  el('recipe-cost').textContent=s.selection==='auto'?'Авто: кузнец выбирает доступный рецепт.':recipeCost(s.selection);
+  el('reserve').textContent=`Выручка: ${s.earned} ◈ · вылазки: ${s.expeditionSpent} ◈. Для улучшения сохраняется резерв ${RESUPPLY_RESERVE} ◈ на снабжение.`;
+  document.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach(b=>{if(b.dataset.kind!=='auto')b.title=recipeCost(b.dataset.kind as Kind);});
+}
+function renderUI(){renderSupply();const s=state;el('wallet').innerHTML=[['Золото',s.gold],['Продано',s.sold],['Репутация',s.reputation],['Ур. кузницы',s.level]].map(([k,v])=>`<div class="stat"><small>${k}</small><b>${v}</b></div>`).join('');el('status').textContent=(s.paused?'Пауза · ':'')+(s.phase==='idle'?idleReason(s):phases[s.phase]+' · '+RECIPES[s.kind].name+' · '+Math.floor(progress(s)*100)+'%');el('progress').style.width=`${progress(s)*100}%`;el('count').textContent=`${s.shelf.length}/6`;el('shelf').innerHTML=s.shelf.length?s.shelf.map(i=>`<div class="item"><span class="ico">${RECIPES[i.kind].icon}</span><div><b>${RECIPES[i.kind].name}</b><small>На продажу</small></div><span class="price">${i.price} ◈</span></div>`).join(''):'<div class="empty">Витрина пуста. Кузнец готовит новый товар.</div>';el('customers').innerHTML=s.customers.length?s.customers.map(c=>`<div class="person"><div><b>${c.name}</b><small>${c.stage==='enter'?'Входит':c.stage==='browse'?'Ищет '+names[c.kind]:c.bought?'Уходит с покупкой':'Уходит без покупки'} · ${c.budget} ◈</small></div></div>`).join(''):'<div class="empty">Ждём посетителей.</div>';el('log').innerHTML=s.logs.map(l=>`<p>${l}</p>`).join('');el('pause').textContent=s.paused?'Продолжить':'Пауза';const up=el('upgrade') as HTMLButtonElement;up.disabled=!canUpgrade(s);up.textContent=s.level>=5?'Макс. уровень':`Улучшить · ${upgradeCost(s)} ◈`;el('debug').textContent=`Создано: ${s.crafted} · Первая продажа: ${s.firstSale===null?'—':s.firstSale.toFixed(1)+' с'}`;document.querySelectorAll<HTMLButtonElement>('[data-speed]').forEach(b=>b.classList.toggle('active',Number(b.dataset.speed)===s.speed));document.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach(b=>b.classList.toggle('active',b.dataset.kind===s.selection));}
+document.querySelectorAll<HTMLButtonElement>('[data-speed]').forEach(b=>b.onclick=()=>{state.speed=Number(b.dataset.speed);renderUI();});document.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach(b=>b.onclick=()=>{state.selection=b.dataset.kind as Kind|'auto';renderUI();});el('pause').onclick=()=>{state.paused=!state.paused;renderUI();};el('upgrade').onclick=()=>{upgrade(state);renderUI();};el('reset').onclick=()=>{state=createState();renderUI();};
+initExpeditionUI();
 const game=new Phaser.Game({type:Phaser.AUTO,parent:'game',width:W,height:H,backgroundColor:'#272728',pixelArt:true,scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},scene:[ForgeScene]});
-Object.assign(window,{game,echos:{getState:()=>state,advance:(seconds:number)=>{for(let i=0;i<seconds;i+=.1)step(state,.1);renderUI();}}});
+Object.assign(window,{game,echos:{getState:()=>state,advance:(seconds:number)=>{for(let i=0;i<seconds;i+=.1)step(state,.1);renderUI();},sendExpedition:(resource:Resource)=>{const sent=sendExpedition(state,resource);renderUI();return sent;}}});
