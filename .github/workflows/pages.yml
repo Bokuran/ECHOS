@@ -48,6 +48,9 @@ jobs:
         with:
           path: ./dist
 
+      - name: Wait for artifact
+        run: sleep 30
+
       - name: Publish ECHOS
         id: deployment
         uses: actions/deploy-pages@v5
