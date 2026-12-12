@@ -21,7 +21,8 @@ export type Stats=Record<Stat,number>;
 export const STAT_NAMES:Record<Stat,string>={strength:'Сила',endurance:'Выносливость',agility:'Ловкость'};
 export const ITEM_STAT:Record<Kind,Stat>={sword:'strength',armor:'endurance',ring:'agility'};
 export type Item={id:number;kind:Kind;price:number;quality:'common';bonus:number};
-export type Worker={id:number;name:string;quality:'common';base:Stats;gear:Partial<Record<Kind,Item>>};
+export const CLASS_NAMES:Record<Resource,string>={wood:'Лесник',leather:'Охотник',ore:'Шахтёр'};
+export type Worker={id:number;name:string;profession:Resource;quality:'common';base:Stats;gear:Partial<Record<Kind,Item>>};
 export type Expedition={resource:Resource;remaining:number;duration:number;reward:number;cost:number;workerId:number|null;workerName:string};
 export type Destination='shelf'|'bag';
 export const MAX_WORKERS=4;
@@ -29,14 +30,14 @@ const WORKER_NAMES=['Торн','Мира','Гаррет','Руна'];
 const roll=(rng:()=>number,min:number,max:number)=>min+Math.floor(Math.max(0,Math.min(.999999999,rng()))*(max-min+1));
 export type Phase = 'smelt'|'forge'|'stock'|'idle';
 export type Customer = { id:number; kind:Kind; name:string; budget:number; x:number; stage:'enter'|'browse'|'leave'; timer:number; bought:boolean; slot:number };
-export type State = { time:number; gold:number; sold:number; crafted:number; level:number; reputation:number; speed:number; paused:boolean; selection:Kind|'auto'; kind:Kind; phase:Phase; elapsed:number; duration:number; shelf:Item[]; customers:Customer[]; nextArrival:number; serial:number; logs:string[]; saleFlash:number; firstSale:number|null; materials:Materials; expedition:Expedition|null; completedTrips:number; expeditionSpent:number; earned:number; upgradeSpent:number; gathered:Materials; consumed:Materials; workers:Worker[]; selectedWorker:number|null; bag:Item[]; destination:Destination; craftDestination:Destination; hireSpent:number };
+export type State = { time:number; gold:number; sold:number; crafted:number; level:number; reputation:number; speed:number; paused:boolean; selection:Kind|'auto'; kind:Kind; phase:Phase; elapsed:number; duration:number; shelf:Item[]; customers:Customer[]; nextArrival:number; serial:number; logs:string[]; saleFlash:number; firstSale:number|null; materials:Materials; expeditions:Expedition[]; completedTrips:number; expeditionSpent:number; earned:number; upgradeSpent:number; gathered:Materials; consumed:Materials; workers:Worker[]; selectedWorker:number|null; bag:Item[]; destination:Destination; craftDestination:Destination; hireSpent:number };
 const NAMES = ['Страж','Путник','Охотница','Рыцарь','Алхимик'];
 const MAX_STOCK=6;
 export const START_MATERIALS:Readonly<Materials> = Object.freeze({wood:4,leather:3,ore:6});
 const emptyMaterials=():Materials=>({wood:0,leather:0,ore:0});
 export function log(s:State, message:string) { s.logs.unshift(message); s.logs=s.logs.slice(0,7); }
 export function createState():State {
-  return {time:0,gold:0,sold:0,crafted:0,level:1,reputation:0,speed:1,paused:false,selection:'auto',kind:'sword',phase:'idle',elapsed:0,duration:1,shelf:[],customers:[],nextArrival:1,serial:1,logs:['Кузница открылась. Унаследован стартовый запас: дерево 4, кожа 3, руда 6.'],saleFlash:0,firstSale:null,materials:{...START_MATERIALS},expedition:null,completedTrips:0,expeditionSpent:0,earned:0,upgradeSpent:0,gathered:emptyMaterials(),consumed:emptyMaterials(),workers:[],selectedWorker:null,bag:[],destination:'shelf',craftDestination:'shelf',hireSpent:0};
+  return {time:0,gold:0,sold:0,crafted:0,level:1,reputation:0,speed:1,paused:false,selection:'auto',kind:'sword',phase:'idle',elapsed:0,duration:1,shelf:[],customers:[],nextArrival:1,serial:1,logs:['Кузница открылась. Унаследован стартовый запас: дерево 4, кожа 3, руда 6.'],saleFlash:0,firstSale:null,materials:{...START_MATERIALS},expeditions:[],completedTrips:0,expeditionSpent:0,earned:0,upgradeSpent:0,gathered:emptyMaterials(),consumed:emptyMaterials(),workers:[],selectedWorker:null,bag:[],destination:'shelf',craftDestination:'shelf',hireSpent:0};
 }
 export function upgradeCost(s:State) { return 65*s.level; }
 export function canUpgrade(s:State){return s.level<5&&s.gold>=upgradeCost(s)+RESUPPLY_RESERVE;}
@@ -47,15 +48,16 @@ export function recipeCost(kind:Kind){return RESOURCES.filter(k=>RECIPES[kind].m
 function candidates(s:State):Kind[]{return s.selection==='auto'?KINDS:[s.selection];}
 export function hireCost(s:State){return 25+10*s.workers.length;}
 export function canHire(s:State){return s.workers.length<MAX_WORKERS&&s.gold>=hireCost(s)+RESUPPLY_RESERVE;}
-export function hireWorker(s:State,rng:()=>number=Math.random){
-  if(!canHire(s))return false;
+export function hireWorker(s:State,profession:Resource,rng:()=>number=Math.random){
+  if(!RESOURCES.includes(profession)||!canHire(s))return false;
   const cost=hireCost(s),id=s.serial++;
-  const w:Worker={id,name:WORKER_NAMES[s.workers.length],quality:'common',base:{strength:roll(rng,2,5),endurance:roll(rng,2,5),agility:roll(rng,2,5)},gear:{}};
-  s.gold-=cost;s.hireSpent+=cost;s.workers.push(w);s.selectedWorker=id;log(s,`${w.name} нанят. −${cost} золота.`);return true;
+  const w:Worker={id,name:WORKER_NAMES[s.workers.length],profession,quality:'common',base:{strength:roll(rng,2,5),endurance:roll(rng,2,5),agility:roll(rng,2,5)},gear:{}};
+  s.gold-=cost;s.hireSpent+=cost;s.workers.push(w);s.selectedWorker=id;log(s,`${CLASS_NAMES[w.profession]} ${w.name} нанят. −${cost} золота.`);return true;
 }
 export function selectWorker(s:State,id:number|null){if(id!==null&&!s.workers.some(w=>w.id===id))return false;s.selectedWorker=id;return true;}
 export function workerStats(w:Worker):Stats{const v={...w.base};for(const k of KINDS){const i=w.gear[k];if(i)v[ITEM_STAT[k]]+=i.bonus;}return v;}
-export function workerBusy(s:State,id:number){return s.expedition!==null&&s.expedition.workerId===id;}
+export function activeExpedition(s:State,id:number|null){return s.expeditions.find(t=>t.workerId===id);}
+export function workerBusy(s:State,id:number){return !!activeExpedition(s,id);}
 export function makeItem(id:number,kind:Kind,level:number,rng:()=>number=Math.random):Item{return {id,kind,price:RECIPES[kind].price+(level-1)*3,quality:'common',bonus:roll(rng,1,3)};}
 export function reserveItem(s:State,id:number){const i=s.shelf.findIndex(x=>x.id===id);if(i<0)return false;s.bag.push(s.shelf.splice(i,1)[0]);return true;}
 export function listItem(s:State,id:number){if(s.shelf.length+(s.phase!=='idle'&&s.craftDestination==='shelf'?1:0)>=MAX_STOCK)return false;const i=s.bag.findIndex(x=>x.id===id);if(i<0)return false;s.shelf.push(s.bag.splice(i,1)[0]);return true;}
@@ -65,41 +67,53 @@ export function equipItem(s:State,workerId:number,itemId:number){
   const item=s.bag.splice(i,1)[0],old=w.gear[item.kind];if(old)s.bag.push(old);w.gear[item.kind]=item;log(s,`${w.name}: ${RECIPES[item.kind].name}, +${item.bonus} (${STAT_NAMES[ITEM_STAT[item.kind]]}).`);return true;
 }
 export function unequipItem(s:State,workerId:number,kind:Kind){const w=s.workers.find(x=>x.id===workerId);if(!w||workerBusy(s,workerId)||!w.gear[kind])return false;s.bag.push(w.gear[kind]!);delete w.gear[kind];return true;}
-export function expeditionQuote(s:State,resource:Resource,workerId:number|null=s.selectedWorker){
+export function expeditionQuote(s:State,resource:Resource,workerId:number|null=null){
   const route=EXPEDITIONS[resource],w=s.workers.find(x=>x.id===workerId);
-  if(!w)return {cost:route.cost,duration:route.duration,reward:route.reward,workerId:null,workerName:'Базовые рабочие'};
-  const v=workerStats(w);return {cost:Math.max(1,route.cost-v.endurance),duration:Math.max(3,Math.round(route.duration*(1-Math.min(.5,v.agility*.05)))),reward:route.reward+v.strength,workerId:w.id,workerName:w.name};
+  if(!w)return {cost:route.cost,duration:route.duration,reward:route.reward,workerId:null,workerName:route.crew};
+  const v=workerStats(w);return {cost:Math.max(1,route.cost-v.endurance),duration:Math.max(3,Math.round(route.duration*(1-Math.min(.5,v.agility*.05)))),reward:route.reward+v.strength,workerId:w.id,workerName:CLASS_NAMES[w.profession]+' '+w.name};
 }
 export function idleReason(s:State){
   if(s.destination==='shelf'&&s.shelf.length>=MAX_STOCK)return 'Витрина заполнена — ждём покупателей';
   if(candidates(s).some(k=>hasMaterials(s,k)))return 'Подготовка к плавке';
   const kind=candidates(s)[0];
   const missing=RESOURCES.filter(k=>s.materials[k]<RECIPES[kind].materials[k]).map(k=>RESOURCE_NAMES[k]).join(', ');
-  return 'Не хватает: '+missing+(s.expedition?' · ждём отряд':' · отправьте вылазку');
+  return 'Не хватает: '+missing+(s.expeditions.length?' · ждём поставки':' · отправьте вылазку');
 }
-export function expeditionBlockReason(s:State,resource:Resource,workerId:number|null=s.selectedWorker):string|null{
-  if(workerId!==null&&!s.workers.some(w=>w.id===workerId))return 'Рабочий не найден';
+export function expeditionBlockReason(s:State,resource:Resource,workerId:number|null=null):string|null{
+  if(!RESOURCES.includes(resource))return 'Неизвестный маршрут';
+  const w=s.workers.find(w=>w.id===workerId);
+  if(workerId!==null&&!w)return 'Рабочий не найден';
+  if(w&&w.profession!==resource)return 'Не его специализация';
+  if(activeExpedition(s,workerId))return 'Уже в пути';
   const route=expeditionQuote(s,resource,workerId);
-  if(s.expedition)return 'Отряд уже в пути';
   if(s.gold<route.cost)return 'Не хватает золота';
   // Avoid spending the last coins on an unusable stockpile. A future return and
   // the existing goods must leave a route to at least one producible recipe.
-  const future={...s.materials,[resource]:s.materials[resource]+route.reward};
+  const future={...s.materials};
+  for(const trip of s.expeditions)future[trip.resource]+=trip.reward;
+  future[resource]+=route.reward;
   const revenue=s.shelf.reduce((n,i)=>n+i.price,0)+(s.phase==='idle'||s.craftDestination==='bag'?0:RECIPES[s.kind].price+(s.level-1)*3);
   const cheapest=Math.min(...KINDS.map(kind=>RESOURCES.reduce((n,k)=>n+(future[k]<RECIPES[kind].materials[k]?EXPEDITIONS[k].cost:0),0)));
   if(s.gold-route.cost+revenue<cheapest)return 'Сохрани золото для недостающих материалов';
   return null;
 }
-export function sendExpedition(s:State,resource:Resource,workerId:number|null=s.selectedWorker){
+export function sendExpedition(s:State,resource:Resource,workerId:number|null=null){
   if(expeditionBlockReason(s,resource,workerId))return false;
-  const q=expeditionQuote(s,resource,workerId);s.gold-=q.cost;s.expeditionSpent+=q.cost;s.expedition={resource,remaining:q.duration,...q};
+  const q=expeditionQuote(s,resource,workerId);s.gold-=q.cost;s.expeditionSpent+=q.cost;s.expeditions.push({resource,remaining:q.duration,...q});
   log(s,`${q.workerName}: ${EXPEDITIONS[resource].name}. −${q.cost} золота.`);return true;
 }
-function advanceExpedition(s:State,dt:number){
-  const trip=s.expedition;if(!trip)return;trip.remaining-=dt;
-  if(trip.remaining>1e-8)return;
-  s.materials[trip.resource]+=trip.reward;s.gathered[trip.resource]+=trip.reward;s.completedTrips++;s.expedition=null;
-  log(s,`${trip.workerName}: вылазка завершена, +${trip.reward} (${RESOURCE_NAMES[trip.resource].toLowerCase()}).`);
+// Each hire and the fallback crew has exactly one independent trip slot.
+export function sendAvailableWorkers(s:State){
+  let count=0;for(const w of s.workers){if(sendExpedition(s,w.profession,w.id))count++;}return count;
+}
+function advanceExpeditions(s:State,dt:number){
+  for(const trip of s.expeditions){
+    trip.remaining=Math.max(0,trip.remaining-dt);
+    if(trip.remaining>1e-8)continue;
+    s.materials[trip.resource]+=trip.reward;s.gathered[trip.resource]+=trip.reward;s.completedTrips++;
+    log(s,`${trip.workerName}: вылазка завершена, +${trip.reward} (${RESOURCE_NAMES[trip.resource].toLowerCase()}).`);
+  }
+  s.expeditions=s.expeditions.filter(t=>t.remaining>1e-8);
 }
 function start(s:State,rng:()=>number) {
   if(s.destination==='shelf'&&s.shelf.length>=MAX_STOCK)return;
@@ -149,5 +163,5 @@ export function step(s:State,realDt:number,rng:()=>number=Math.random){
   if(s.paused||!Number.isFinite(realDt)||realDt<=0)return;
   // All timers use the same simulation clock, including speed controls.
   let left=Math.min(realDt,2)*s.speed;
-  while(left>1e-8){const dt=Math.min(.05,left);left-=dt;s.time+=dt;advanceExpedition(s,dt);advanceForge(s,dt,rng);advanceCustomers(s,dt,rng);s.saleFlash=Math.max(0,s.saleFlash-dt);}
+  while(left>1e-8){const dt=Math.min(.05,left);left-=dt;s.time+=dt;advanceExpeditions(s,dt);advanceForge(s,dt,rng);advanceCustomers(s,dt,rng);s.saleFlash=Math.max(0,s.saleFlash-dt);}
 }
