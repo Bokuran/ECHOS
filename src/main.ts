@@ -1,10 +1,11 @@
 import Phaser from 'phaser';
-import { createState, step, upgrade, upgradeCost, canUpgrade, progress, smithPose, reservedShelfSlots, RECIPES, RESOURCES, RESOURCE_NAMES, EXPEDITIONS, RESUPPLY_RESERVE, recipeCost, idleReason, expeditionBlockReason, sendExpedition, hireCost, canHire, hireWorker, CLASS_NAMES, activeExpedition, sendAvailableWorkers, selectWorker, workerStats, workerBusy, expeditionQuote, reserveItem, listItem, equipItem, unequipItem, ITEM_STAT, STAT_NAMES, KINDS, MAX_WORKERS, type Item, type Destination, type Resource, type Kind, type State } from './rules';
+import { createState, step, upgrade, upgradeCost, canUpgrade, progress, smithPose, expeditionPose, reservedShelfSlots, RECIPES, RESOURCES, RESOURCE_NAMES, EXPEDITIONS, RESUPPLY_RESERVE, recipeCost, idleReason, expeditionBlockReason, sendExpedition, hireCost, canHire, hireWorker, CLASS_NAMES, activeExpedition, sendAvailableWorkers, selectWorker, workerStats, workerBusy, expeditionQuote, reserveItem, listItem, equipItem, unequipItem, ITEM_STAT, STAT_NAMES, KINDS, MAX_WORKERS, type Item, type Destination, type Resource, type Kind, type State } from './rules';
 import './style.css';
 const W=640,H=360;
 let state:State=createState();
 type Tab='forge'|'trips'|'workers'|'bag'|'shop';
 let activeTab:Tab='forge';
+let watchResource:Resource='wood';
 let bagFilter:Kind|'all'='all';
 const tabs:Tab[]=['forge','trips','workers','bag','shop'];
 const el=(id:string)=>document.getElementById(id)!;
@@ -17,6 +18,53 @@ function ellipse(g:Phaser.GameObjects.Graphics,c:number,x:number,y:number,w:numb
 function line(g:Phaser.GameObjects.Graphics,c:number,x:number,y:number,x2:number,y2:number,width=1){g.lineStyle(width,c,1);g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.strokePath();}
 function item(g:Phaser.GameObjects.Graphics,k:Kind,x:number,y:number,z=1){const r=(c:number,dx:number,dy:number,w:number,h:number)=>fill(g,c,x+dx*z,y+dy*z,w*z,h*z);if(k==='sword'){r(0x9ca9aa,-2,-19,4,26);r(0xe3e6cf,-2,-19,1,25);r(0xc69b56,-8,6,16,3);r(0x7d492c,-2,9,4,9);r(0xc69b56,-3,17,6,3);}else if(k==='armor'){r(0x52646b,-11,-13,22,25);r(0x9aafb1,-16,-11,32,8);r(0xb5c4c0,-10,-12,20,19);r(0x677c83,-7,-13,14,4);r(0x576a75,-9,4,18,3);r(0xa98250,-12,10,24,3);}else{ellipse(g,0xe6bc69,x,y,18*z,18*z);ellipse(g,0x4c3827,x,y,12*z,12*z);r(0x78b5bb,-4,-12,8,7);r(0xbce7df,-3,-12,3,3);}}
 function person(g:Phaser.GameObjects.Graphics,x:number,y:number,c:number,walking:boolean,t:number,smith=false,hammer=false,facing:1|-1=1){const bob=walking?Math.round(Math.sin(t*11)*2):smith?Math.round(Math.sin(t*2)*.7):0;const foot=walking?Math.round(Math.sin(t*9)*4):0;const p=(color:number,dx:number,dy:number,w:number,h:number)=>fill(g,color,x+(facing===1?dx:-dx-w),y+dy+bob,w,h);ellipse(g,0x151514,x,y,32,8,.55);p(0x292628,-10,-21,8,16+foot);p(0x292628,2,-21,8,16-foot);p(0x503d31,-13,-6+foot,12,6);p(0x503d31,2,-6-foot,12,6);p(0x302d28,-15,-47,30,30);p(c,-13,-45,26,27);p(c,-20,-42,7,18);p(c,13,-42,7,18);p(0xc69a75,-19,-25,7,7);p(0xc69a75,13,-25,7,7);p(0x6a4731,-10,-66,20,21);p(0xd0a47c,-9,-63,18,17);p(0xf0c298,-7,-62,5,7);p(0x43332a,-10,-66,20,5);p(0x3c3028,4,-55,2,2);if(smith){p(0x71492f,-9,-44,18,27);p(0xa47549,-6,-43,12,23);p(0x503726,-9,-19,18,3);p(0x815b3a,-9,-50,18,6);if(hammer){const a=Math.sin(t*10)*1.0;const hx=x+18+Math.cos(a)*21,hy=y-37+Math.sin(a)*24;line(g,0xa67c4e,x+17,y-30,hx,hy,4);fill(g,0xaeb4b1,hx-6,hy-8,14,9);fill(g,0xd1d2c7,hx-6,hy-8,14,2);}}else{p(0x464035,-14,-65,28,5);p(c,-10,-70,20,6);p(0x9f865f,-10,-20,20,3);}}
+// The same Phaser renderer observes a route; no second simulation or canvas.
+function drawField(g:Phaser.GameObjects.Graphics,s:State,k:Resource){
+  g.clear();const t=s.time;
+  fill(g,0x263e48,0,0,640,360);
+  fill(g,0x496157,0,85,640,130);fill(g,0x354e40,0,144,640,130);
+  for(let i=0;i<12;i++){const x=i*59;fill(g,0x41574b,x,95+(i%3)*13,34,90);}
+  fill(g,0x526047,0,220,640,140);fill(g,0x8c7954,0,276,640,53);fill(g,0xa18b60,0,278,640,3);
+  for(let i=0;i<22;i++)fill(g,0x766747,(i*83)%640,287+(i*19)%35,8,2);
+  // Town gate and wall are persistent landmarks at the start of every route.
+  fill(g,0x6a6e67,0,128,112,148);fill(g,0x454c48,12,172,54,104);fill(g,0x554331,18,180,42,96);
+  for(let i=0;i<4;i++){fill(g,0x81847a,i*29,117,19,17);line(g,0x4a504b,0,150+i*27,111,150+i*27,2);}
+  fill(g,0xc0ad7b,78,174,9,16);ellipse(g,0xffbc5b,83,182,30,30,.12);
+  const tree=(x:number,y:number,cut=0)=>{fill(g,0x655039,x-7,y-73,14,73);if(cut<.96){for(let j=0;j<3;j++){fill(g,0x294e38,x-25+j*5,y-94-j*16,50-j*10,30);fill(g,0x50724a,x-16+j*4,y-91-j*16,22,10);}}else{fill(g,0xc9a879,x-10,y-12,20,7);}};
+  if(k==='wood'){for(const x of [165,238,335,463,557,620])tree(x,250);}
+  else if(k==='leather'){for(const x of [165,290,600])tree(x,243);for(let i=0;i<16;i++)fill(g,0x77865a,125+(i*37)%510,250+(i*11)%25,5,12);}
+  else {fill(g,0x545e5d,350,112,290,164);fill(g,0x686f6a,395,76,245,65);fill(g,0x1d292b,445,152,195,124);fill(g,0x887052,436,140,12,136);fill(g,0x887052,436,140,204,12);fill(g,0x323d3e,463,236,166,40);for(let i=0;i<5;i++){fill(g,0x819aa1,500+i*24,219+(i%2)*12,12,10);fill(g,0xb0bec0,502+i*24,219+(i%2)*12,4,4);}ellipse(g,0xe6a24e,473,181,64,80,.11);fill(g,0xe6a24e,470,173,6,12);}
+  const trips=s.expeditions.filter(v=>v.resource===k);
+  // Stable lanes and work positions for simultaneous specialists.
+  trips.forEach((trip,i)=>{
+    const p=expeditionPose(trip),w=s.workers.find(w=>w.id===trip.workerId);
+    const target= k==='ore'?480+i*28:k==='wood'?430+i*31:390+i*27;
+    const x=48+(target-48)*p.travel,y=306-i*13;
+    const color=k==='wood'?0x78995c:k==='ore'?0x8ba9ba:0xb28b62;
+    person(g,x,y,color,p.stage!=='gather',t+i*.3,false,false,p.stage==='return'?-1:1);
+    if(w?.gear.armor)fill(g,0x9aafb1,x-9,y-43,18,18);
+    if(p.stage==='gather'){
+      const beat=(p.local*trip.duration*.56*1.35)%1;
+      if(k==='wood'||k==='ore'){
+        const a=-1.65+Math.sin(beat*Math.PI)*1.95,hx=x+16+Math.cos(a)*25,hy=y-35+Math.sin(a)*25;
+        line(g,0x9e7951,x+15,y-31,hx,hy,4);fill(g,0xc0ceca,hx-7,hy-4,14,7);
+        if(k==='wood'){tree(x+40,y-16);fill(g,0xb38a5b,x+26,y-28,10,6);if(beat>.55)for(let j=0;j<5;j++)fill(g,0xd1ad72,x+30+j*4,y-35-j*3,3,3);}
+        else {fill(g,0x687d83,x+29,y-29,29,25);fill(g,0xadc2c4,x+35,y-26,9,9);if(beat>.55)for(let j=0;j<5;j++)fill(g,0xffcf82,x+24+j*5,y-30-j*4,2,2);}
+      }else{
+        const cycle=(p.local*trip.duration*.56/4)%1,ax=x+85+Math.sin(cycle*Math.PI*2)*16,ay=y-8;
+        // Stylized deer moves through the clearing; non-graphic hunt and collection.
+        if(cycle<.76){fill(g,0xa88258,ax-16,ay-23,32,14);fill(g,0xb9966b,ax+10,ay-34,10,19);fill(g,0xc9a578,ax+15,ay-36,10,10);for(const dx of [-13,-3,8,14])line(g,0x6b513d,ax+dx,ay-12,ax+dx+Math.sin(t*9+dx)*4,ay,3);line(g,0xd0ba92,ax+19,ay-35,ax+15,ay-44,2);line(g,0xd0ba92,ax+21,ay-35,ax+26,ay-43,2);}
+        line(g,0xc5a06b,x+20,y-52,x+25,y-38,3);line(g,0xc5a06b,x+25,y-38,x+20,y-24,3);line(g,0xe7d8b8,x+20,y-52,x+20,y-24,1);
+        if(cycle>.42&&cycle<.60){const q=(cycle-.42)/.18;line(g,0xd8d6b7,x+25+(ax-x-25)*q,y-38, x+34+(ax-x-25)*q,y-38,2);}
+        if(cycle>=.76)fill(g,0xb6936a,x+29,y-13,17,10);
+      }
+    }
+    if(p.carrying){fill(g,0x594733,x+7,y-50,18,29);fill(g,0xb99b6a,x+9,y-48,14,24);fill(g,0x755b3b,x+9,y-37,14,3);if(k==='wood'){fill(g,0xa17b4b,x+10,y-54,9,24);fill(g,0xd0aa73,x+10,y-54,9,5);}if(k==='ore')fill(g,0x92a9ad,x+12,y-51,10,8);}
+    // On-location progress is a visualization only, not a second payout.
+    fill(g,0x202923,x-16,y-83,32,4);fill(g,0xe0bd78,x-16,y-83,32*p.progress,4);
+  });
+  if(!trips.length){person(g,64,306,0x92967a,false,t,false,false,1);}
+}
 class ForgeScene extends Phaser.Scene {
   private background!:Phaser.GameObjects.Graphics;
   private live!:Phaser.GameObjects.Graphics;
@@ -60,7 +108,9 @@ class ForgeScene extends Phaser.Scene {
   }
   update(_time:number,delta:number){
     step(state,Math.min(delta/1000,.1));
+    if(activeTab==='workers'){this.background.setVisible(false);this.labels.forEach(l=>l.setVisible(false));drawField(this.live,state,watchResource);if(_time-this.lastHud>200){renderUI();this.lastHud=_time;}return;}
     if(activeTab!=='forge'){if(_time-this.lastHud>200){renderUI();this.lastHud=_time;}return;}
+    this.background.setVisible(true);
     const s=state,g=this.live,t=s.time;g.clear();
     // Warm flickering embers and glowing ingot.
     const flicker=(Math.sin(t*9)+1)/2;
@@ -155,13 +205,19 @@ function navCount(id:string,n:number){const e=el(id);e.textContent=String(n);e.h
 function showTab(tab:Tab){
   if(!tabs.includes(tab))return;activeTab=tab;
   for(const name of tabs){const panel=el('screen-'+name),button=el('tab-'+name);panel.hidden=name!==tab;panel.inert=name!==tab;if(name===tab){button.setAttribute('aria-current','page');}else button.removeAttribute('aria-current');}
+  const mount=el(tab==='workers'?'field-mount':'forge-mount');if((tab==='workers'||tab==='forge')&&el('game').parentElement!==mount){mount.appendChild(el('game'));game.scale.refresh();}
   window.scrollTo(0,0);renderUI();
 }
 function initNavigation(){
+  document.querySelectorAll<HTMLButtonElement>('[data-watch]').forEach(b=>b.onclick=()=>{watchResource=b.dataset.watch as Resource;renderUI();});
+  el('watch-pause').onclick=()=>{state.paused=!state.paused;renderUI();};
   document.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach(b=>b.onclick=()=>showTab(b.dataset.tab as Tab));
   document.querySelectorAll<HTMLButtonElement>('[data-jump]').forEach(b=>b.onclick=()=>showTab(b.dataset.jump as Tab));
 }
-function renderUI(){renderSupply();renderWorkers();const s=state;markup('wallet',[['Золото',s.gold],['Продано',s.sold],['Репутация',s.reputation],['Ур. кузницы',s.level]].map(([k,v])=>`<div class="stat"><small>${k}</small><b>${v}</b></div>`).join(''));markup('quick-resources',RESOURCES.map(k=>`<span>${resourceIcons[k]} ${RESOURCE_NAMES[k]} <b>${s.materials[k]}</b></span>`).join(''));navCount('nav-trips',s.expeditions.length);navCount('nav-bag',s.bag.length);navCount('nav-shop',s.shelf.length);el('supply-shortcut').hidden=s.phase!=='idle'||!idleReason(s).startsWith('Не хватает');el('status').textContent=(s.paused?'Пауза · ':'')+(s.phase==='idle'?idleReason(s):(s.phase==='stock'?'Несёт '+(s.craftDestination==='bag'?'в сундук':'к витрине'):phases[s.phase])+' · '+RECIPES[s.kind].name+' · '+Math.floor(progress(s)*100)+'%');el('progress').style.width=`${progress(s)*100}%`;el('count').textContent=`${s.shelf.length}/6`;markup('shelf',s.shelf.length?s.shelf.map(i=>`<div class="item shelf-item">${itemLine(i)}<button data-reserve="${i.id}">Отложить</button></div>`).join(''):'<div class="empty">Витрина пуста. Кузнец готовит новый товар.</div>');el('customers').innerHTML=s.customers.length?s.customers.map(c=>`<div class="person"><div><b>${c.name}</b><small>${c.stage==='enter'?'Входит':c.stage==='browse'?'Ищет '+names[c.kind]:c.bought?'Уходит с покупкой':'Уходит без покупки'} · ${c.budget} ◈</small></div></div>`).join(''):'<div class="empty">Ждём посетителей.</div>';el('log').innerHTML=s.logs.map(l=>`<p>${l}</p>`).join('');el('pause').textContent=s.paused?'Продолжить':'Пауза';const up=el('upgrade') as HTMLButtonElement;up.disabled=!canUpgrade(s);up.textContent=s.level>=5?'Макс. уровень':`Улучшить · ${upgradeCost(s)} ◈`;el('debug').textContent=`Создано: ${s.crafted} · Первая продажа: ${s.firstSale===null?'—':s.firstSale.toFixed(1)+' с'}`;document.querySelectorAll<HTMLButtonElement>('[data-speed]').forEach(b=>b.classList.toggle('active',Number(b.dataset.speed)===s.speed));document.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach(b=>b.classList.toggle('active',b.dataset.kind===s.selection));}
+function renderUI(){renderSupply();renderWorkers();const s=state;
+  el('watch-speed').textContent='×'+s.speed;el('watch-pause').textContent=s.paused?'Продолжить':'Пауза';
+  document.querySelectorAll<HTMLButtonElement>('[data-watch]').forEach(b=>{b.classList.toggle('active',b.dataset.watch===watchResource);b.setAttribute('aria-pressed',String(b.dataset.watch===watchResource));});
+  markup('watch-status',s.expeditions.filter(t=>t.resource===watchResource).map(t=>{const p=expeditionPose(t);const action=p.stage==='outbound'?'Идёт из города':p.stage==='return'?'Возвращается с грузом':t.resource==='wood'?'Рубит дерево':t.resource==='ore'?'Добывает руду':'Охотится';return `<div class="watch-agent"><b>${t.workerName}</b><span>${action} · ${Math.ceil(t.remaining)} с</span><small>Добыча: ${t.reward}</small></div>`;}).join('')||'<div class="empty">На этом маршруте пока никого нет. Отправь помощника.</div>');markup('wallet',[['Золото',s.gold],['Продано',s.sold],['Репутация',s.reputation],['Ур. кузницы',s.level]].map(([k,v])=>`<div class="stat"><small>${k}</small><b>${v}</b></div>`).join(''));markup('quick-resources',RESOURCES.map(k=>`<span>${resourceIcons[k]} ${RESOURCE_NAMES[k]} <b>${s.materials[k]}</b></span>`).join(''));navCount('nav-trips',s.expeditions.length);navCount('nav-bag',s.bag.length);navCount('nav-shop',s.shelf.length);el('supply-shortcut').hidden=s.phase!=='idle'||!idleReason(s).startsWith('Не хватает');el('status').textContent=(s.paused?'Пауза · ':'')+(s.phase==='idle'?idleReason(s):(s.phase==='stock'?'Несёт '+(s.craftDestination==='bag'?'в сундук':'к витрине'):phases[s.phase])+' · '+RECIPES[s.kind].name+' · '+Math.floor(progress(s)*100)+'%');el('progress').style.width=`${progress(s)*100}%`;el('count').textContent=`${s.shelf.length}/6`;markup('shelf',s.shelf.length?s.shelf.map(i=>`<div class="item shelf-item">${itemLine(i)}<button data-reserve="${i.id}">Отложить</button></div>`).join(''):'<div class="empty">Витрина пуста. Кузнец готовит новый товар.</div>');el('customers').innerHTML=s.customers.length?s.customers.map(c=>`<div class="person"><div><b>${c.name}</b><small>${c.stage==='enter'?'Входит':c.stage==='browse'?'Ищет '+names[c.kind]:c.bought?'Уходит с покупкой':'Уходит без покупки'} · ${c.budget} ◈</small></div></div>`).join(''):'<div class="empty">Ждём посетителей.</div>';el('log').innerHTML=s.logs.map(l=>`<p>${l}</p>`).join('');el('pause').textContent=s.paused?'Продолжить':'Пауза';const up=el('upgrade') as HTMLButtonElement;up.disabled=!canUpgrade(s);up.textContent=s.level>=5?'Макс. уровень':`Улучшить · ${upgradeCost(s)} ◈`;el('debug').textContent=`Создано: ${s.crafted} · Первая продажа: ${s.firstSale===null?'—':s.firstSale.toFixed(1)+' с'}`;document.querySelectorAll<HTMLButtonElement>('[data-speed]').forEach(b=>b.classList.toggle('active',Number(b.dataset.speed)===s.speed));document.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach(b=>b.classList.toggle('active',b.dataset.kind===s.selection));}
 document.querySelectorAll<HTMLButtonElement>('[data-speed]').forEach(b=>b.onclick=()=>{state.speed=Number(b.dataset.speed);renderUI();});document.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach(b=>b.onclick=()=>{state.selection=b.dataset.kind as Kind|'auto';renderUI();});el('pause').onclick=()=>{state.paused=!state.paused;renderUI();};el('upgrade').onclick=()=>{upgrade(state);renderUI();};el('reset').onclick=()=>{if(!window.confirm('Начать заново? Текущий прогресс будет потерян.'))return;state=createState();bagFilter='all';showTab('forge');};
 initExpeditionUI();
 initWorkers();

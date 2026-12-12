@@ -11,9 +11,9 @@ export const RECIPES = {
 } as const;
 export const KINDS: Kind[] = ['sword','armor','ring'];
 export const EXPEDITIONS = {
-  wood: { name:'Сумрачный лес', crew:'Лесорубы', cost:12, duration:12, reward:8, icon:'🌲' },
-  leather: { name:'Охотничьи угодья', crew:'Охотники', cost:15, duration:16, reward:6, icon:'🐾' },
-  ore: { name:'Старая шахта', crew:'Рудокопы', cost:18, duration:20, reward:9, icon:'⛏' },
+  wood: { name:'Сумрачный лес', crew:'Лесорубы', cost:12, duration:48, reward:8, icon:'🌲' },
+  leather: { name:'Охотничьи угодья', crew:'Охотники', cost:15, duration:60, reward:6, icon:'🐾' },
+  ore: { name:'Старая шахта', crew:'Рудокопы', cost:18, duration:72, reward:9, icon:'⛏' },
 } as const;
 export const RESUPPLY_RESERVE=RESOURCES.reduce((n,k)=>n+EXPEDITIONS[k].cost,0);
 export type Stat='strength'|'endurance'|'agility';
@@ -24,6 +24,12 @@ export type Item={id:number;kind:Kind;price:number;quality:'common';bonus:number
 export const CLASS_NAMES:Record<Resource,string>={wood:'Лесник',leather:'Охотник',ore:'Шахтёр'};
 export type Worker={id:number;name:string;profession:Resource;quality:'common';base:Stats;gear:Partial<Record<Kind,Item>>};
 export type Expedition={resource:Resource;remaining:number;duration:number;reward:number;cost:number;workerId:number|null;workerName:string};
+export function expeditionPose(trip:Expedition){
+  const progress=Math.max(0,Math.min(1,1-trip.remaining/trip.duration));
+  const stage=progress<.22?'outbound':progress<.78?'gather':'return';
+  const local=stage==='outbound'?progress/.22:stage==='gather'?(progress-.22)/.56:(progress-.78)/.22;
+  return {progress,stage,local,travel:stage==='outbound'?local:stage==='return'?1-local:1,carrying:stage==='return'} as const;
+}
 export type Destination='shelf'|'bag';
 export const MAX_WORKERS=4;
 const WORKER_NAMES=['Торн','Мира','Гаррет','Руна'];
