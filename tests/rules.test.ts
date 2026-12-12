@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createState,step,upgrade,upgradeCost,canUpgrade,RECIPES,RESOURCES,START_MATERIALS,EXPEDITIONS,RESUPPLY_RESERVE,sendExpedition,expeditionBlockReason,hasMaterials,idleReason,hireWorker,hireCost,canHire,workerStats,activeExpedition,sendAvailableWorkers,expeditionQuote,selectWorker,reserveItem,listItem,equipItem,unequipItem,makeItem,MAX_WORKERS,KINDS,type State} from '../src/rules.ts';
+import {readFileSync} from 'node:fs';
+import {createState,step,smithPose,SMITH_STATIONS,SMITH_WALK_SPEED,craftPending,reservedShelfSlots,upgrade,upgradeCost,canUpgrade,RECIPES,RESOURCES,START_MATERIALS,EXPEDITIONS,RESUPPLY_RESERVE,sendExpedition,expeditionBlockReason,hasMaterials,idleReason,hireWorker,hireCost,canHire,workerStats,activeExpedition,sendAvailableWorkers,expeditionQuote,selectWorker,reserveItem,listItem,equipItem,unequipItem,makeItem,MAX_WORKERS,KINDS,type State} from '../src/rules.ts';
 const tick=(s:State,seconds:number,rng=()=>0)=>{for(let t=0;t<seconds-1e-8;t+=.1)step(s,Math.min(.1,seconds-t),rng);};
 const blank=()=>({wood:0,leather:0,ore:0});
 function conserved(s:State){
@@ -8,7 +9,7 @@ function conserved(s:State){
   assert.equal(s.gold,s.earned-s.expeditionSpent-s.upgradeSpent-s.hireSpent);assert.ok(s.gold>=0);
   const equipped=s.workers.flatMap(w=>Object.values(w.gear));const items=[...s.shelf,...s.bag,...equipped];assert.equal(s.crafted,s.sold+items.length);assert.equal(new Set(items.map(i=>i.id)).size,items.length);assert.ok(s.shelf.length<=6);
 }
-test('smelt -> forge -> stock consumes real materials, not gold',()=>{const s=createState();s.nextArrival=999;tick(s,.1);assert.equal(s.phase,'smelt');assert.equal(s.gold,0);for(const k of RESOURCES)assert.equal(s.materials[k],START_MATERIALS[k]-RECIPES.sword.materials[k]);tick(s,3.2);assert.equal(s.phase,'forge');tick(s,5.1);assert.equal(s.phase,'stock');tick(s,1.9);assert.equal(s.crafted,1);assert.ok(s.shelf.some(i=>i.kind==='sword'));conserved(s);});
+test('walk -> smelt -> carry -> forge -> stock consumes real materials, not gold',()=>{const s=createState();s.nextArrival=999;tick(s,.1);assert.equal(s.phase,'walkToFurnace');assert.equal(s.gold,0);for(const k of RESOURCES)assert.equal(s.materials[k],START_MATERIALS[k]-RECIPES.sword.materials[k]);assert.equal(s.crafted,0);tick(s,11.1);assert.equal(s.crafted,1);assert.ok(s.shelf.some(i=>i.kind==='sword'));conserved(s);});
 test('missing ingredient blocks crafting without partial deduction',()=>{const s=createState();s.selection='armor';s.materials.leather=0;s.nextArrival=999;const before={...s.materials};tick(s,30);assert.equal(s.phase,'idle');assert.deepEqual(s.materials,before);assert.equal(s.crafted,0);assert.match(idleReason(s),/Кожа/);});
 test('auto chooses a feasible recipe when preferred recipe is unavailable',()=>{const s=createState();s.materials={wood:1,leather:0,ore:1};s.nextArrival=999;tick(s,.1);assert.equal(s.kind,'ring');assert.deepEqual(s.materials,blank());});
 test('customers earn real gold through sales; initial stock is finite',()=>{const s=createState();assert.equal(s.gold,0);assert.equal(s.shelf.length,0);tick(s,160);assert.equal(s.crafted,3);assert.equal(s.sold,3);assert.equal(s.earned,78);assert.equal(s.gold,78);assert.equal(s.phase,'idle');conserved(s);});
@@ -33,3 +34,44 @@ test('parallel trips return independently and may immediately repeat while other
 test('two workers of one profession can work on same route with separate equipment and cost',()=>{const s=createState();s.gold=500;s.selection='armor';s.materials=blank();s.nextArrival=999;assert.ok(hireWorker(s,'wood',()=>0));assert.ok(hireWorker(s,'wood',()=>.999));const [a,b]=s.workers;s.bag.push(makeItem(100,'sword',1,()=>.999));assert.ok(equipItem(s,a.id,100));const qa=expeditionQuote(s,'wood',a.id),qb=expeditionQuote(s,'wood',b.id);const before=s.gold;assert.equal(sendAvailableWorkers(s),2);assert.equal(s.gold,before-qa.cost-qb.cost);assert.equal(s.expeditions.length,2);assert.equal(unequipItem(s,a.id,'sword'),false);tick(s,Math.max(qa.duration,qb.duration)+.2);assert.equal(s.gathered.wood,qa.reward+qb.reward);assert.ok(unequipItem(s,a.id,'sword'));});
 test('dispatch all never spends unavailable gold and accounts for incoming resources',()=>{const s=createState();s.gold=500;for(const k of RESOURCES)assert.ok(hireWorker(s,k,()=>0));s.materials=blank();s.gold=18;const before=s.gold;const count=sendAvailableWorkers(s);assert.ok(count<=1);assert.ok(s.gold>=0);assert.equal(s.gold,before-s.expeditionSpent);const a=createState();a.gold=500;assert.ok(hireWorker(a,'ore',()=>0));a.materials=blank();a.gold=29;assert.ok(sendExpedition(a,'ore',a.workers[0].id));assert.ok(sendExpedition(a,'wood',null));assert.equal(a.expeditions.length,2);assert.equal(a.gold,1);});
 test('long-run parallel logistics preserves all material and money balances',()=>{const s=createState();let seed=37;const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};for(let t=0;t<1600;t+=.5){if(s.workers.length<3&&canHire(s))hireWorker(s,RESOURCES[s.workers.length],rng);for(const w of s.workers)if(s.materials[w.profession]<4)sendExpedition(s,w.profession,w.id);if(!activeExpedition(s,null))for(const k of RESOURCES)if(s.materials[k]<3&&sendExpedition(s,k,null))break;step(s,.5,rng);conserved(s);assert.equal(new Set(s.expeditions.map(t=>t.workerId)).size,s.expeditions.length);}assert.equal(s.workers.length,3);assert.ok(s.completedTrips>20);assert.ok(s.sold>25);});
+
+test('smith visits each station continuously and deposits exactly once at the destination',()=>{
+  for(const destination of ['shelf','bag'] as const){
+    const s=createState();s.selection='sword';s.destination=destination;s.materials={...RECIPES.sword.materials};s.nextArrival=999;
+    const visited:string[]=[];let last=smithPose(s).x;let deposited=0;
+    for(let i=0;i<1000;i++){
+      const before=s.crafted;step(s,.025,()=>0);const pose=smithPose(s);
+      assert.ok(Math.abs(pose.x-last)<=SMITH_WALK_SPEED*.025+1e-6,`jump ${last} to ${pose.x} in ${s.phase}`);
+      last=pose.x;if(visited.at(-1)!==s.phase)visited.push(s.phase);
+      if(s.phase==='walkToFurnace')s.destination=destination==='shelf'?'bag':'shelf';
+      if(s.phase==='smelt'){assert.equal(pose.x,SMITH_STATIONS.furnace);assert.equal(pose.walking,false);}
+      if(s.phase==='carryToAnvil')assert.equal(pose.carrying,'ingot');
+      if(s.phase==='forge'){assert.equal(pose.x,SMITH_STATIONS.anvil);assert.equal(pose.walking,false);}
+      if(s.phase==='stock'||s.phase==='store'){assert.equal(pose.carrying,'item');assert.equal(s.crafted,0);}
+      if(s.crafted>before){deposited++;assert.equal(s.phase,'returnToIdle');assert.ok(Math.abs(pose.x-SMITH_STATIONS[destination])<=SMITH_WALK_SPEED*.025+1e-6);assert.equal(pose.carrying,null);}
+      if(s.phase==='idle'&&s.crafted===1)break;
+    }
+    assert.deepEqual(visited,['walkToFurnace','smelt','carryToAnvil','forge','stock','store','returnToIdle','idle']);
+    assert.equal(deposited,1);assert.equal(s.crafted,1);assert.equal(s.shelf.length,destination==='shelf'?1:0);assert.equal(s.bag.length,destination==='bag'?1:0);assert.equal(smithPose(s).x,SMITH_STATIONS.idle);
+  }
+});
+test('pause freezes walking and speed scales movement without skipping stations',()=>{
+  const s=createState();s.nextArrival=999;step(s,.1,()=>0);assert.equal(s.phase,'walkToFurnace');const x=smithPose(s).x;
+  s.paused=true;step(s,1);assert.equal(smithPose(s).x,x);
+  s.paused=false;s.speed=4;step(s,.025,()=>0);assert.ok(Math.abs(smithPose(s).x-(x-SMITH_WALK_SPEED*.1))<1e-6);
+  tick(s,6);assert.ok(s.crafted>=1);conserved(s);
+});
+test('shelf reservation covers travel and deposit but not return',()=>{
+  const s=createState();s.selection='sword';s.nextArrival=999;s.shelf=Array.from({length:5},(_,id)=>makeItem(100+id,'ring',1,()=>0));s.bag=[makeItem(200,'sword',1,()=>0)];step(s,.1,()=>0);
+  assert.equal(craftPending(s),true);assert.equal(reservedShelfSlots(s),1);assert.equal(listItem(s,200),false);
+  for(let i=0;i<1000&&s.phase!=='returnToIdle';i++)step(s,.025,()=>0);
+  assert.equal(s.phase,'returnToIdle');assert.equal(s.shelf.length,6);assert.equal(reservedShelfSlots(s),0);assert.equal(craftPending(s),false);
+  assert.ok(reserveItem(s,100));assert.ok(listItem(s,200));assert.equal(s.shelf.length,6);
+});
+test('mobile navigation has five matching screens and only one permanent game mount',()=>{
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
+  for(const tab of ['forge','trips','workers','bag','shop']){assert.ok(ids.includes('screen-'+tab));assert.ok(ids.includes('tab-'+tab));assert.ok(html.includes('data-tab="'+tab+'"'));}
+  assert.equal(ids.filter(id=>id==='game').length,1);assert.equal((html.match(/data-tab="/g)||[]).length,5);
+  assert.ok(html.includes('id="gear-target"'));assert.ok(html.includes('id="bag-filters"'));assert.ok(html.includes('id="dispatch-all"'));
+});

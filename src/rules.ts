@@ -28,7 +28,29 @@ export type Destination='shelf'|'bag';
 export const MAX_WORKERS=4;
 const WORKER_NAMES=['Торн','Мира','Гаррет','Руна'];
 const roll=(rng:()=>number,min:number,max:number)=>min+Math.floor(Math.max(0,Math.min(.999999999,rng()))*(max-min+1));
-export type Phase = 'smelt'|'forge'|'stock'|'idle';
+export type Phase = 'idle'|'walkToFurnace'|'smelt'|'carryToAnvil'|'forge'|'stock'|'store'|'returnToIdle';
+export const SMITH_STATIONS={idle:204,furnace:164,anvil:204,shelf:408,bag:350} as const;
+export const SMITH_WALK_SPEED=110;
+export function craftPending(s:State){return s.phase!=='idle'&&s.phase!=='returnToIdle';}
+export function reservedShelfSlots(s:State){return craftPending(s)&&s.craftDestination==='shelf'?1:0;}
+function deliveryX(s:State){return SMITH_STATIONS[s.craftDestination];}
+function travelTime(from:number,to:number){return Math.abs(to-from)/SMITH_WALK_SPEED;}
+// Pose is derived from the simulation clock, not the renderer's frame rate.
+// Each movement ends at exactly the next phase's starting station.
+export function smithPose(s:State){
+  const p=progress(s),a=SMITH_STATIONS;let from:number=a.idle,to:number=a.idle,facing:1|-1=1;
+  switch(s.phase){
+    case 'walkToFurnace':from=a.idle;to=a.furnace;break;
+    case 'smelt':from=to=a.furnace;facing=-1;break;
+    case 'carryToAnvil':from=a.furnace;to=a.anvil;break;
+    case 'forge':from=to=a.anvil;break;
+    case 'stock':from=a.anvil;to=deliveryX(s);break;
+    case 'store':from=to=deliveryX(s);break;
+    case 'returnToIdle':from=deliveryX(s);to=a.idle;break;
+  }
+  if(from!==to)facing=to>from?1:-1;
+  return {x:from+(to-from)*p,walking:from!==to,facing,carrying:s.phase==='carryToAnvil'?'ingot' as const:s.phase==='stock'||s.phase==='store'?'item' as const:null};
+}
 export type Customer = { id:number; kind:Kind; name:string; budget:number; x:number; stage:'enter'|'browse'|'leave'; timer:number; bought:boolean; slot:number };
 export type State = { time:number; gold:number; sold:number; crafted:number; level:number; reputation:number; speed:number; paused:boolean; selection:Kind|'auto'; kind:Kind; phase:Phase; elapsed:number; duration:number; shelf:Item[]; customers:Customer[]; nextArrival:number; serial:number; logs:string[]; saleFlash:number; firstSale:number|null; materials:Materials; expeditions:Expedition[]; completedTrips:number; expeditionSpent:number; earned:number; upgradeSpent:number; gathered:Materials; consumed:Materials; workers:Worker[]; selectedWorker:number|null; bag:Item[]; destination:Destination; craftDestination:Destination; hireSpent:number };
 const NAMES = ['Страж','Путник','Охотница','Рыцарь','Алхимик'];
@@ -60,7 +82,7 @@ export function activeExpedition(s:State,id:number|null){return s.expeditions.fi
 export function workerBusy(s:State,id:number){return !!activeExpedition(s,id);}
 export function makeItem(id:number,kind:Kind,level:number,rng:()=>number=Math.random):Item{return {id,kind,price:RECIPES[kind].price+(level-1)*3,quality:'common',bonus:roll(rng,1,3)};}
 export function reserveItem(s:State,id:number){const i=s.shelf.findIndex(x=>x.id===id);if(i<0)return false;s.bag.push(s.shelf.splice(i,1)[0]);return true;}
-export function listItem(s:State,id:number){if(s.shelf.length+(s.phase!=='idle'&&s.craftDestination==='shelf'?1:0)>=MAX_STOCK)return false;const i=s.bag.findIndex(x=>x.id===id);if(i<0)return false;s.shelf.push(s.bag.splice(i,1)[0]);return true;}
+export function listItem(s:State,id:number){if(s.shelf.length+reservedShelfSlots(s)>=MAX_STOCK)return false;const i=s.bag.findIndex(x=>x.id===id);if(i<0)return false;s.shelf.push(s.bag.splice(i,1)[0]);return true;}
 export function equipItem(s:State,workerId:number,itemId:number){
   const w=s.workers.find(x=>x.id===workerId);if(!w||workerBusy(s,workerId))return false;
   const i=s.bag.findIndex(x=>x.id===itemId);if(i<0)return false;
@@ -92,7 +114,7 @@ export function expeditionBlockReason(s:State,resource:Resource,workerId:number|
   const future={...s.materials};
   for(const trip of s.expeditions)future[trip.resource]+=trip.reward;
   future[resource]+=route.reward;
-  const revenue=s.shelf.reduce((n,i)=>n+i.price,0)+(s.phase==='idle'||s.craftDestination==='bag'?0:RECIPES[s.kind].price+(s.level-1)*3);
+  const revenue=s.shelf.reduce((n,i)=>n+i.price,0)+(reservedShelfSlots(s)?RECIPES[s.kind].price+(s.level-1)*3:0);
   const cheapest=Math.min(...KINDS.map(kind=>RESOURCES.reduce((n,k)=>n+(future[k]<RECIPES[kind].materials[k]?EXPEDITIONS[k].cost:0),0)));
   if(s.gold-route.cost+revenue<cheapest)return 'Сохрани золото для недостающих материалов';
   return null;
@@ -121,18 +143,33 @@ function start(s:State,rng:()=>number) {
   const kind=available[roll(rng,0,available.length-1)];s.craftDestination=s.destination;
   const r=RECIPES[kind];
   for(const k of RESOURCES){s.materials[k]-=r.materials[k];s.consumed[k]+=r.materials[k];}
-  s.kind=kind; s.phase='smelt'; s.elapsed=0;s.duration=3/(1+(s.level-1)*.18);
-  log(s,`Плавка: ${r.name.toLowerCase()} (−${recipeCost(kind)}).`);
+  s.kind=kind; s.phase='walkToFurnace';s.elapsed=0;s.duration=travelTime(SMITH_STATIONS.idle,SMITH_STATIONS.furnace);
+  log(s,`Кузнец готовит ${r.name.toLowerCase()} (−${recipeCost(kind)}).`);
 }
 function advanceForge(s:State,dt:number,rng:()=>number) {
   if(s.phase==='idle'){start(s,rng);return;}
-  s.elapsed+=dt; if(s.elapsed<s.duration)return;
-  const r=RECIPES[s.kind];s.elapsed=0;
-  if(s.phase==='smelt'){s.phase='forge';s.duration=r.duration/(1+(s.level-1)*.18);}
-  else if(s.phase==='forge'){s.phase='stock';s.duration=2;}
-  else if(s.phase==='stock'){
-    const item=makeItem(s.serial++,s.kind,s.level,rng);
-    (s.craftDestination==='bag'?s.bag:s.shelf).push(item);s.crafted++;s.phase='idle';s.duration=1;log(s,`${r.name} готов. +${item.bonus} (${STAT_NAMES[ITEM_STAT[item.kind]]}), ${s.craftDestination==='bag'?'в инвентарь':'на витрину'}.`);
+  // Carry fractional time over phase boundaries so no frame can skip a station.
+  let left=dt;
+  const r=RECIPES[s.kind],a=SMITH_STATIONS;
+  while(left>1e-8){
+    const used=Math.min(left,Math.max(0,s.duration-s.elapsed));s.elapsed+=used;left-=used;
+    if(s.elapsed+1e-8<s.duration)return;
+    s.elapsed=0;
+    switch(s.phase){
+      case 'walkToFurnace':s.phase='smelt';s.duration=3/(1+(s.level-1)*.18);break;
+      case 'smelt':s.phase='carryToAnvil';s.duration=travelTime(a.furnace,a.anvil);break;
+      case 'carryToAnvil':s.phase='forge';s.duration=r.duration/(1+(s.level-1)*.18);break;
+      case 'forge':s.phase='stock';s.duration=travelTime(a.anvil,deliveryX(s));break;
+      case 'stock':s.phase='store';s.duration=.25;break;
+      case 'store':{
+        const item=makeItem(s.serial++,s.kind,s.level,rng);
+        (s.craftDestination==='bag'?s.bag:s.shelf).push(item);s.crafted++;
+        log(s,`${r.name} готов. +${item.bonus} (${STAT_NAMES[ITEM_STAT[item.kind]]}), ${s.craftDestination==='bag'?'в инвентарь':'на витрину'}.`);
+        s.phase='returnToIdle';s.duration=travelTime(deliveryX(s),a.idle);break;
+      }
+      case 'returnToIdle':s.phase='idle';s.duration=1;return;
+      default:return;
+    }
   }
 }
 function spawn(s:State,rng:()=>number) {
