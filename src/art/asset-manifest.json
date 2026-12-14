@@ -1,0 +1,686 @@
+{
+  "engine": "Phaser 4.2.1",
+  "source": "User-provided AI-generated reference assets in ECHOS conversation. Source rights and any commercial release obligations remain subject to user review.",
+  "filter": "nearest-neighbor atlas; backdrop resized with Lanczos",
+  "atlas": {
+    "file": "forge-atlas.webp",
+    "size": [
+      960,
+      1152
+    ],
+    "frame": [
+      192,
+      192
+    ],
+    "frames": [
+      {
+        "index": 0,
+        "name": "idle",
+        "source": "Пиксельный кузнец Бран в полный рост.webp",
+        "source_sha256": "ca8f5699a90c656315c2f47ce0807e02e6640e3ef7e16022574d64575f4fbc54",
+        "source_cell": 0,
+        "rect": [
+          0,
+          0,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          637,
+          1177
+        ],
+        "scale": 0.11009174311926606
+      },
+      {
+        "index": 1,
+        "name": "walk-0",
+        "source": "Пиксельный кузнец_ цикл ходьбы.webp",
+        "source_sha256": "3d058bf2c0e4626dcb8bf5e5df2f055d637f3f8cead48424bc7e76b8d1e3476a",
+        "source_cell": 0,
+        "rect": [
+          192,
+          0,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          330,
+          606
+        ],
+        "scale": 0.20477815699658702
+      },
+      {
+        "index": 2,
+        "name": "walk-1",
+        "source": "Пиксельный кузнец_ цикл ходьбы.webp",
+        "source_sha256": "3d058bf2c0e4626dcb8bf5e5df2f055d637f3f8cead48424bc7e76b8d1e3476a",
+        "source_cell": 1,
+        "rect": [
+          384,
+          0,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          310,
+          602
+        ],
+        "scale": 0.20477815699658702
+      },
+      {
+        "index": 3,
+        "name": "walk-2",
+        "source": "Пиксельный кузнец_ цикл ходьбы.webp",
+        "source_sha256": "3d058bf2c0e4626dcb8bf5e5df2f055d637f3f8cead48424bc7e76b8d1e3476a",
+        "source_cell": 2,
+        "rect": [
+          576,
+          0,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          336,
+          605
+        ],
+        "scale": 0.20477815699658702
+      },
+      {
+        "index": 4,
+        "name": "walk-3",
+        "source": "Пиксельный кузнец_ цикл ходьбы.webp",
+        "source_sha256": "3d058bf2c0e4626dcb8bf5e5df2f055d637f3f8cead48424bc7e76b8d1e3476a",
+        "source_cell": 3,
+        "rect": [
+          768,
+          0,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          310,
+          608
+        ],
+        "scale": 0.20477815699658702
+      },
+      {
+        "index": 5,
+        "name": "smelt-0",
+        "source": "Кузнец поднимает раскалённый слиток.webp",
+        "source_sha256": "b95ef1c1dd569dfcdc5dadb7ac876c40ff6754419ebe9817082ba0a6442ebfcd",
+        "source_cell": 0,
+        "rect": [
+          0,
+          192,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          420,
+          594
+        ],
+        "scale": 0.21818181818181817
+      },
+      {
+        "index": 6,
+        "name": "smelt-1",
+        "source": "Кузнец поднимает раскалённый слиток.webp",
+        "source_sha256": "b95ef1c1dd569dfcdc5dadb7ac876c40ff6754419ebe9817082ba0a6442ebfcd",
+        "source_cell": 1,
+        "rect": [
+          192,
+          192,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          397,
+          596
+        ],
+        "scale": 0.21818181818181817
+      },
+      {
+        "index": 7,
+        "name": "smelt-2",
+        "source": "Кузнец поднимает раскалённый слиток.webp",
+        "source_sha256": "b95ef1c1dd569dfcdc5dadb7ac876c40ff6754419ebe9817082ba0a6442ebfcd",
+        "source_cell": 2,
+        "rect": [
+          384,
+          192,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          391,
+          588
+        ],
+        "scale": 0.21818181818181817
+      },
+      {
+        "index": 8,
+        "name": "smelt-3",
+        "source": "Кузнец поднимает раскалённый слиток.webp",
+        "source_sha256": "b95ef1c1dd569dfcdc5dadb7ac876c40ff6754419ebe9817082ba0a6442ebfcd",
+        "source_cell": 3,
+        "rect": [
+          576,
+          192,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          347,
+          588
+        ],
+        "scale": 0.21818181818181817
+      },
+      {
+        "index": 9,
+        "name": "hammer-0",
+        "source": "Пиксельная анимация кузнеца Брана.webp",
+        "source_sha256": "74d89928f4917eb8abc4af0142cd944743d5b14321a6177fd833f13352eff767",
+        "source_cell": 0,
+        "rect": [
+          768,
+          192,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          341,
+          599
+        ],
+        "scale": 0.22900763358778625
+      },
+      {
+        "index": 10,
+        "name": "hammer-1",
+        "source": "Пиксельная анимация кузнеца Брана.webp",
+        "source_sha256": "74d89928f4917eb8abc4af0142cd944743d5b14321a6177fd833f13352eff767",
+        "source_cell": 1,
+        "rect": [
+          0,
+          384,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          289,
+          599
+        ],
+        "scale": 0.22900763358778625
+      },
+      {
+        "index": 11,
+        "name": "hammer-2",
+        "source": "Пиксельная анимация кузнеца Брана.webp",
+        "source_sha256": "74d89928f4917eb8abc4af0142cd944743d5b14321a6177fd833f13352eff767",
+        "source_cell": 2,
+        "rect": [
+          192,
+          384,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          303,
+          574
+        ],
+        "scale": 0.22900763358778625
+      },
+      {
+        "index": 12,
+        "name": "hammer-3",
+        "source": "Пиксельная анимация кузнеца Брана.webp",
+        "source_sha256": "74d89928f4917eb8abc4af0142cd944743d5b14321a6177fd833f13352eff767",
+        "source_cell": 3,
+        "rect": [
+          384,
+          384,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          265,
+          574
+        ],
+        "scale": 0.22900763358778625
+      },
+      {
+        "index": 13,
+        "name": "carry-0",
+        "source": "Бран_ походка кузнеца с пустыми руками.webp",
+        "source_sha256": "272521aa83b399dc715c26d42a16ee7622d167effde7e1099a997cab80f085a2",
+        "source_cell": 0,
+        "rect": [
+          576,
+          384,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          330,
+          584
+        ],
+        "scale": 0.21238938053097345
+      },
+      {
+        "index": 14,
+        "name": "carry-1",
+        "source": "Бран_ походка кузнеца с пустыми руками.webp",
+        "source_sha256": "272521aa83b399dc715c26d42a16ee7622d167effde7e1099a997cab80f085a2",
+        "source_cell": 1,
+        "rect": [
+          768,
+          384,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          310,
+          580
+        ],
+        "scale": 0.21238938053097345
+      },
+      {
+        "index": 15,
+        "name": "carry-2",
+        "source": "Бран_ походка кузнеца с пустыми руками.webp",
+        "source_sha256": "272521aa83b399dc715c26d42a16ee7622d167effde7e1099a997cab80f085a2",
+        "source_cell": 2,
+        "rect": [
+          0,
+          576,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          320,
+          582
+        ],
+        "scale": 0.21238938053097345
+      },
+      {
+        "index": 16,
+        "name": "carry-3",
+        "source": "Бран_ походка кузнеца с пустыми руками.webp",
+        "source_sha256": "272521aa83b399dc715c26d42a16ee7622d167effde7e1099a997cab80f085a2",
+        "source_cell": 3,
+        "rect": [
+          192,
+          576,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          310,
+          582
+        ],
+        "scale": 0.21238938053097345
+      },
+      {
+        "index": 17,
+        "name": "fire-0",
+        "source": "Пиксельная огненная анимация 2×2.webp",
+        "source_sha256": "732650969dbf4abe33f9d29189bae9f30be6a69ab6c5a1672ceb755fd72c1d27",
+        "source_cell": 0,
+        "rect": [
+          384,
+          576,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          312,
+          581
+        ],
+        "scale": 0.10144927536231885
+      },
+      {
+        "index": 18,
+        "name": "fire-1",
+        "source": "Пиксельная огненная анимация 2×2.webp",
+        "source_sha256": "732650969dbf4abe33f9d29189bae9f30be6a69ab6c5a1672ceb755fd72c1d27",
+        "source_cell": 1,
+        "rect": [
+          576,
+          576,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          312,
+          581
+        ],
+        "scale": 0.10144927536231885
+      },
+      {
+        "index": 19,
+        "name": "fire-2",
+        "source": "Пиксельная огненная анимация 2×2.webp",
+        "source_sha256": "732650969dbf4abe33f9d29189bae9f30be6a69ab6c5a1672ceb755fd72c1d27",
+        "source_cell": 2,
+        "rect": [
+          768,
+          576,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          312,
+          581
+        ],
+        "scale": 0.10144927536231885
+      },
+      {
+        "index": 20,
+        "name": "fire-3",
+        "source": "Пиксельная огненная анимация 2×2.webp",
+        "source_sha256": "732650969dbf4abe33f9d29189bae9f30be6a69ab6c5a1672ceb755fd72c1d27",
+        "source_cell": 3,
+        "rect": [
+          0,
+          768,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          312,
+          581
+        ],
+        "scale": 0.10144927536231885
+      },
+      {
+        "index": 21,
+        "name": "sword",
+        "source": "Пиксельный набор средневековых артефактов.webp",
+        "source_sha256": "f2bcb0f969ed99e216ce76707a92f3eaf72cff91012d5438037f0a4dbb8b983e",
+        "source_cell": 0,
+        "rect": [
+          192,
+          768,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          96
+        ],
+        "source_anchor": [
+          318.5,
+          324.5
+        ],
+        "scale": 0.14016172506738545
+      },
+      {
+        "index": 22,
+        "name": "armor",
+        "source": "Пиксельный набор средневековых артефактов.webp",
+        "source_sha256": "f2bcb0f969ed99e216ce76707a92f3eaf72cff91012d5438037f0a4dbb8b983e",
+        "source_cell": 1,
+        "rect": [
+          384,
+          768,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          96
+        ],
+        "source_anchor": [
+          287.5,
+          339.0
+        ],
+        "scale": 0.1223529411764706
+      },
+      {
+        "index": 23,
+        "name": "ring",
+        "source": "Пиксельный набор средневековых артефактов.webp",
+        "source_sha256": "f2bcb0f969ed99e216ce76707a92f3eaf72cff91012d5438037f0a4dbb8b983e",
+        "source_cell": 2,
+        "rect": [
+          576,
+          768,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          96
+        ],
+        "source_anchor": [
+          310.0,
+          296.5
+        ],
+        "scale": 0.18309859154929578
+      },
+      {
+        "index": 24,
+        "name": "ingot",
+        "source": "Пиксельный набор средневековых артефактов.webp",
+        "source_sha256": "f2bcb0f969ed99e216ce76707a92f3eaf72cff91012d5438037f0a4dbb8b983e",
+        "source_cell": 3,
+        "rect": [
+          768,
+          768,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          96
+        ],
+        "source_anchor": [
+          287.0,
+          293.0
+        ],
+        "scale": 0.14054054054054055
+      },
+      {
+        "index": 25,
+        "name": "npc-0",
+        "source": "Средневековые жители и герои — пиксельный спрайт-лист.webp",
+        "source_sha256": "5a4fed52104f6f75820932d6b21d7ef99eefa26bc1414694804ba22323709c5f",
+        "source_cell": 0,
+        "rect": [
+          0,
+          960,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          354,
+          612
+        ],
+        "scale": 0.19863013698630136
+      },
+      {
+        "index": 26,
+        "name": "npc-1",
+        "source": "Средневековые жители и герои — пиксельный спрайт-лист.webp",
+        "source_sha256": "5a4fed52104f6f75820932d6b21d7ef99eefa26bc1414694804ba22323709c5f",
+        "source_cell": 1,
+        "rect": [
+          192,
+          960,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          317,
+          612
+        ],
+        "scale": 0.19863013698630136
+      },
+      {
+        "index": 27,
+        "name": "npc-2",
+        "source": "Средневековые жители и герои — пиксельный спрайт-лист.webp",
+        "source_sha256": "5a4fed52104f6f75820932d6b21d7ef99eefa26bc1414694804ba22323709c5f",
+        "source_cell": 2,
+        "rect": [
+          384,
+          960,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          342,
+          605
+        ],
+        "scale": 0.19863013698630136
+      },
+      {
+        "index": 28,
+        "name": "npc-3",
+        "source": "Средневековые жители и герои — пиксельный спрайт-лист.webp",
+        "source_sha256": "5a4fed52104f6f75820932d6b21d7ef99eefa26bc1414694804ba22323709c5f",
+        "source_cell": 3,
+        "rect": [
+          576,
+          960,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "source_anchor": [
+          310,
+          605
+        ],
+        "scale": 0.19863013698630136
+      },
+      {
+        "index": 29,
+        "name": "anvil-foreground",
+        "source": "Средневековая кузница с видом на город.webp",
+        "source_sha256": "5efad32d4a54d625334c166af9e5af1b5d64cb995014ce5dc4463577aa4a75f5",
+        "rect": [
+          768,
+          960,
+          192,
+          192
+        ],
+        "pivot": [
+          96,
+          172
+        ],
+        "scale": 1
+      }
+    ],
+    "technical_checks_passed": true
+  },
+  "background": {
+    "file": "forge-room.webp",
+    "size": [
+      1280,
+      720
+    ],
+    "source": "Средневековая кузница с видом на город.webp",
+    "source_sha256": "5efad32d4a54d625334c166af9e5af1b5d64cb995014ce5dc4463577aa4a75f5",
+    "technical_checks_passed": true
+  },
+  "technical_checks_passed": true,
+  "in_engine_review": "pending"
+}
