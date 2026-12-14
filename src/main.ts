@@ -218,7 +218,7 @@ class ForgeScene extends Phaser.Scene {
     if (ForgeArt.available(this)) {
       this.art = new ForgeArt(this);
       this.background.setVisible(false);
-      el("visual-version").textContent = "ЛЕТОПИСЬ · 0.8";
+      el("visual-version").textContent = "ЛЕТОПИСЬ · 0.8.1";
     } else this.drawRoom();
     const text = (x: number, y: number, s: string, size = 10) =>
       this.add
@@ -341,7 +341,7 @@ class ForgeScene extends Phaser.Scene {
       this.art?.hide();
       this.background.setVisible(false);
       this.labels.forEach((l) => l.setVisible(false));
-      this.world.draw(this.live, state, watchResource, follow);
+      this.world.draw(this.live, state, watchResource, follow, delta / 1000);
       if (_time - this.lastHud > 200) {
         renderUI();
         this.lastHud = _time;
@@ -614,7 +614,7 @@ function renderWorkers() {
             },
           ).join(
             "",
-          )}</div><div class="worker-route"><small>${EXPEDITIONS[w.profession].name}</small><b>+${q.reward} · ${q.duration} с · ${q.cost} ◈</b></div><button data-send-worker="${w.id}" ${reason ? "disabled" : ""}>${busy ? "В пути…" : "Отправить · " + q.cost + " ◈"}</button><button data-follow="${w.id}">Наблюдать</button><button data-worker="${w.id}" class="${chosen ? "active" : ""}">${chosen ? "Открыть экипировку" : "Экипировать"}</button></article>`;
+          )}</div><div class="worker-route"><small>${EXPEDITIONS[w.profession].name}</small><b>+${q.reward} · ${q.duration} с · ${q.cost} ◈</b></div><button data-send-worker="${w.id}" ${reason ? "disabled" : ""}>${busy ? "В пути…" : "Отправить · " + q.cost + " ◈"}</button><button data-follow="${w.id}" ${busy?"":"disabled"}>Наблюдать</button><button data-worker="${w.id}" class="${chosen ? "active" : ""}">${chosen ? "Открыть экипировку" : "Экипировать"}</button></article>`;
         })
         .join(""),
   );
@@ -844,13 +844,13 @@ function renderUI() {
   const s = state;
   const watching = s.expeditions.filter((t) => t.resource === watchResource);
   const current = watching.find((t) => t.workerId === follow) ?? watching[0];
-  const position = current ? journey(current).x - 160 : 0;
+  const position = current ? journey(current).worldX - 160 : 0;
   el("location").textContent =
     position < 420
       ? "Городские ворота"
-      : position < 945
+      : position < 960
         ? "Загородная дорога"
-        : watchResource === "ore" && position < 1510
+        : watchResource === "ore" && position < 1520
           ? "Вход в шахту"
           : EXPEDITIONS[watchResource].name;
   el("watch-speed").textContent = "×" + s.speed;
@@ -924,7 +924,7 @@ function renderUI() {
       ? s.customers
           .map(
             (c) =>
-              `<div class="person"><div><b>${c.name}</b><small>${c.stage === "enter" ? "Входит" : c.stage === "browse" ? "Ищет " + names[c.kind] : c.bought ? "Уходит с покупкой" : "Уходит без покупки"} · ${c.budget} ◈</small></div></div>`,
+              `<div class="person"><div><b>${c.name}</b><small>${!c.aisleTime ? "В очереди" : c.stage === "enter" ? "Входит" : c.stage === "browse" ? "Ищет " + names[c.kind] : c.bought ? "Уходит с покупкой" : "Уходит без покупки"} · ${c.budget} ◈</small></div></div>`,
           )
           .join("")
       : '<div class="empty">Ждём посетителей.</div>',

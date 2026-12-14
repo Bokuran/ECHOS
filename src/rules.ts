@@ -23,7 +23,7 @@ export const ITEM_STAT:Record<Kind,Stat>={sword:'strength',armor:'endurance',rin
 export type Item={id:number;kind:Kind;price:number;quality:'common';bonus:number};
 export const CLASS_NAMES:Record<Resource,string>={wood:'Лесник',leather:'Охотник',ore:'Шахтёр'};
 export type Worker={id:number;name:string;profession:Resource;quality:'common';base:Stats;gear:Partial<Record<Kind,Item>>};
-export type Expedition={resource:Resource;remaining:number;duration:number;reward:number;cost:number;workerId:number|null;workerName:string};
+export type Expedition={lane?:number;site?:number;resource:Resource;remaining:number;duration:number;reward:number;cost:number;workerId:number|null;workerName:string};
 export function expeditionPose(trip:Expedition){
   const progress=Math.max(0,Math.min(1,1-trip.remaining/trip.duration));
   const stage=progress<.22?'outbound':progress<.78?'gather':'return';
@@ -57,7 +57,7 @@ export function smithPose(s:State){
   if(from!==to)facing=to>from?1:-1;
   return {x:from+(to-from)*p,walking:from!==to,facing,carrying:s.phase==='carryToAnvil'?'ingot' as const:s.phase==='stock'||s.phase==='store'?'item' as const:null};
 }
-export type Customer = { id:number; kind:Kind; name:string; budget:number; x:number; stage:'enter'|'browse'|'leave'; timer:number; bought:boolean; slot:number };
+export type Customer = { aisleTime?:number; id:number; kind:Kind; name:string; budget:number; x:number; stage:'enter'|'browse'|'leave'; timer:number; bought:boolean; slot:number };
 export type State = { time:number; gold:number; sold:number; crafted:number; level:number; reputation:number; speed:number; paused:boolean; selection:Kind|'auto'; kind:Kind; phase:Phase; elapsed:number; duration:number; shelf:Item[]; customers:Customer[]; nextArrival:number; serial:number; logs:string[]; saleFlash:number; firstSale:number|null; materials:Materials; expeditions:Expedition[]; completedTrips:number; expeditionSpent:number; earned:number; upgradeSpent:number; gathered:Materials; consumed:Materials; workers:Worker[]; selectedWorker:number|null; bag:Item[]; destination:Destination; craftDestination:Destination; hireSpent:number };
 const NAMES = ['Страж','Путник','Охотница','Рыцарь','Алхимик'];
 const MAX_STOCK=6;
@@ -127,7 +127,12 @@ export function expeditionBlockReason(s:State,resource:Resource,workerId:number|
 }
 export function sendExpedition(s:State,resource:Resource,workerId:number|null=null){
   if(expeditionBlockReason(s,resource,workerId))return false;
-  const q=expeditionQuote(s,resource,workerId);s.gold-=q.cost;s.expeditionSpent+=q.cost;s.expeditions.push({resource,remaining:q.duration,...q});
+  const q=expeditionQuote(s,resource,workerId);s.gold-=q.cost;s.expeditionSpent+=q.cost;
+  // Reserve stable visual slots until delivery, even when a faster party returns first.
+  const slots=Array.from({length:MAX_WORKERS+1},(_,i)=>i);
+  const lane=slots.find(i=>!s.expeditions.some(t=>t.lane===i))!;
+  const site=slots.find(i=>!s.expeditions.some(t=>t.resource===resource&&t.site===i))!;
+  s.expeditions.push({resource,remaining:q.duration,lane,site,...q});
   log(s,`${q.workerName}: ${EXPEDITIONS[resource].name}. −${q.cost} золота.`);return true;
 }
 // Each hire and the fallback crew has exactly one independent trip slot.
@@ -184,10 +189,14 @@ function spawn(s:State,rng:()=>number) {
   const desired=KINDS[Math.floor(rng()*KINDS.length)];const kind=s.shelf.length>0&&rng()<.5?s.shelf[Math.floor(rng()*s.shelf.length)].kind:desired;
   const id=s.serial++;
   const occupied=new Set(s.customers.map(c=>c.slot)); const slot=[0,1,2].find(i=>!occupied.has(i))!;
-  s.customers.push({id,kind,name:NAMES[Math.floor(rng()*NAMES.length)],budget:RECIPES[kind].price+(s.level-1)*3+Math.floor(rng()*19)+3,x:655,stage:'enter',timer:0,bought:false,slot});
+  s.customers.push({id,kind,name:NAMES[Math.floor(rng()*NAMES.length)],budget:RECIPES[kind].price+(s.level-1)*3+Math.floor(rng()*19)+3,aisleTime:0,x:655,stage:'enter',timer:0,bought:false,slot});
 }
 function advanceCustomers(s:State,dt:number,rng:()=>number) {
   s.nextArrival-=dt;if(s.nextArrival<=0&&s.customers.length<3){spawn(s,rng);s.nextArrival=3.5+rng()*2;}
+  // A single narrow doorway. Queue outside while the previous visitor clears it.
+  // Keep the original customer clock and sale calculation.
+  const front=s.customers.find(c=>c.stage!=='leave'||c.x-(454+c.slot*37)<78);
+  if(front)front.aisleTime=(front.aisleTime??0)+dt;
   for(const c of s.customers){
     const dest=454+c.slot*37;
     if(c.stage==='enter'){c.x=Math.max(dest,c.x-dt*47);if(c.x<=dest){c.stage='browse';c.timer=2.2;}}

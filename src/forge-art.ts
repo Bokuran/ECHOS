@@ -6,7 +6,10 @@ import {
   FOOT,
   ITEM_FRAME,
   forgeVisual,
-  customerVisual,
+  linePose,
+  heldItem,
+  shelfPoint,
+  contact,
 } from "./forge-art-layout";
 const files = import.meta.glob<string>("./art/*.webp", {
   eager: true,
@@ -35,8 +38,6 @@ export class ForgeArt {
   private metal: Phaser.GameObjects.Image;
   private shelf: Phaser.GameObjects.Image[];
   private customers: Phaser.GameObjects.Image[];
-  private crew: Phaser.GameObjects.Image[];
-  private cargo: Phaser.GameObjects.Image[];
   private purchases: Phaser.GameObjects.Image[];
   constructor(private scene: Phaser.Scene) {
     this.room = scene.add
@@ -52,8 +53,6 @@ export class ForgeArt {
     this.metal = this.sprite(24, 6, true);
     this.carried = this.sprite(24, 6, true);
     this.customers = Array.from({ length: 3 }, () => this.sprite(25, 9));
-    this.crew = Array.from({ length: 5 }, () => this.sprite(0, 7));
-    this.cargo = Array.from({ length: 5 }, () => this.sprite(0, 8));
     this.purchases = Array.from({ length: 3 }, () => this.sprite(21, 10, true));
     this.hide();
   }
@@ -120,23 +119,19 @@ export class ForgeArt {
         this.pose(
           this.shelf[i],
           ITEM_FRAME[v.kind],
-          417 + (i % 2) * 50,
-          109 + Math.floor(i / 2) * 32,
+          shelfPoint(i).x,
+          shelfPoint(i).y,
           0.48,
         );
     });
     this.pose(this.smith, p.frame, p.x, p.y, 1, p.flip);
     if (p.behindAnvil) this.pose(this.anvil, 29, 265, 280);
-    if (p.carried)
-      this.pose(
-        this.carried,
-        ITEM_FRAME[p.carried],
-        p.x + (p.flip ? -16 : 16),
-        p.y - 54,
-        0.65,
-      );
+    if (p.carried) {
+      const h = heldItem(s);
+      this.pose(this.carried, ITEM_FRAME[p.carried], h.x, h.y, h.scale);
+    }
     if (s.phase === "forge") {
-      this.pose(this.metal, 24, 265, 198, 0.34);
+      this.pose(this.metal, 24, contact.x, 196, 0.34);
       // A brief hot burst is synchronized to the actual strike frame.
       if (p.impact) {
         g.fillStyle(0xffcf76, 0.85);
@@ -144,78 +139,48 @@ export class ForgeArt {
           const f = (s.elapsed * 9 + i * 0.12) % 1;
           const dx = (i % 2 ? 1 : -1) * f * (10 + i * 2);
           g.fillRect(
-            Math.round(265 + dx),
-            Math.round(198 - f * 29 + f * f * 10),
+            Math.round(contact.x + dx),
+            Math.round(contact.y - f * 29 + f * f * 10),
             2,
             2,
           );
         }
       }
     }
-    const customers = [...s.customers].sort((a, b) => a.slot - b.slot);
-    customers.forEach((c, i) => {
-      const v = customerVisual(c.x, c.slot),
-        walking = c.stage !== "browse",
-        alpha = Math.max(0, Math.min(1, (656 - v.x) / 32));
-      const bob = walking
-        ? Math.sin(t * 10 + c.id) * 1.6
-        : Math.sin(t * 2 + c.id) * 0.4;
-      const actor = this.customers[i],
-        index = c.id % 4;
-      if (walking || Math.sin(t * 3) > 0.15) {
-        const pose = walking ? [0, 1, 2, 1][Math.floor(t * 7) % 4] : 3;
-        actor
-          .setTexture("world", 29 + index * 4 + pose)
-          .setOrigin(0.5, 184 / 192)
-          .setPosition(v.x, v.y + bob)
-          .setScale(0.76)
-          .setFlipX(c.stage !== "leave")
-          .setAlpha(alpha)
-          .setVisible(true);
-      } else
+
+    const customers = s.customers
+      .map((c) => ({ c, ...linePose(c) }))
+      .filter((v) => v.alpha > 0)
+      .sort((a, b) => a.y - b.y);
+    customers.forEach((v, i) => {
+      const actor = this.customers[i];
+      const depth = 7 + v.y / 100;
+      actor
+        .setTexture("motion", v.frame)
+        .setOrigin(0.5, 184 / 192)
+        .setPosition(Math.round(v.x), Math.round(v.y))
+        .setScale(0.76)
+        .setDepth(depth)
+        .setFlipX(!v.leaving)
+        .setAlpha(v.alpha)
+        .setVisible(true);
+      if (v.c.bought && v.leaving) {
+        const offset = [
+          [10, 56],
+          [17, 47],
+          [12, 48],
+          [14, 50],
+        ][v.index];
         this.pose(
-          actor.setTexture(ATLAS).setOrigin(0.5, FOOT),
-          25 + index,
-          v.x,
-          v.y + bob,
-          0.88,
-          true,
-          alpha,
-        );
-      if (c.bought && c.stage === "leave")
-        this.pose(
-          this.purchases[i],
-          ITEM_FRAME[c.kind],
-          v.x + 15,
-          v.y - 43 + bob,
+          this.purchases[i].setDepth(depth + 0.001),
+          ITEM_FRAME[v.c.kind],
+          v.x + offset[0],
+          v.y - offset[1],
           0.43,
           false,
-          alpha,
+          v.alpha,
         );
-    });
-    s.expeditions.forEach((trip, i) => {
-      const progress = 1 - trip.remaining / trip.duration;
-      const leave = progress < 0.5;
-      const f = Math.min(progress, 1 - progress) / 0.032;
-      if (f >= 1) return;
-      const r = { wood: 0, ore: 1, leather: 2 }[trip.resource];
-      const x = 576 + 96 * f,
-        y = 281 + i * 6;
-      const actor = this.crew[i];
-      actor
-        .setTexture("world", 4 + r * 4 + (Math.floor(t * 7) % 2))
-        .setOrigin(0.5, 184 / 192)
-        .setPosition(x, y)
-        .setScale(0.67)
-        .setFlipX(!leave)
-        .setVisible(true);
-      if (!leave)
-        this.cargo[i]
-          .setTexture("world", [22, 24, 28][r])
-          .setOrigin(0.5, 184 / 192)
-          .setPosition(x - 20, y - 29)
-          .setScale(0.29)
-          .setVisible(true);
+      }
     });
     if (s.saleFlash > 0) {
       g.fillStyle(0xffce75, 0.11 * s.saleFlash);

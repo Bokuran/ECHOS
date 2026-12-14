@@ -399,3 +399,256 @@ dialog::backdrop {
     padding: 5px;
   }
 }
+/* 0.8.1 · keep the stage in view beside the party controls */
+body {
+  font-size: 15px;
+}
+.screen .worker-card,
+.screen .route-card,
+.screen .item {
+  border-color: #ad7043;
+  background:
+    radial-gradient(ellipse at 12% 0%, #513222, transparent 58%),
+    linear-gradient(130deg, #37231f, #23181a);
+  box-shadow:
+    inset 0 0 0 2px #271514,
+    0 3px 8px #12090766;
+}
+.screen .worker-card.chosen {
+  border-color: #fed78a;
+}
+.worker-title b,
+.heading h2,
+.watch-agent button.active {
+  color: #ffdc91;
+}
+.worker-title b {
+  font:
+    bold 17px Georgia,
+    serif;
+}
+.screen .worker-card button,
+.screen .watch-agent,
+.screen .watch-locations button,
+.screen .watch-controls button,
+.screen .production #status,
+#screen-forge .recipe-cost,
+.screen .exp-note,
+.screen .route-agent button,
+.screen .route-agent small,
+.screen .gear-slot small {
+  font-size: 14px;
+}
+.screen .watch-agent button,
+.screen .watch-controls button,
+.screen .watch-locations button {
+  min-height: 44px;
+}
+.screen .bar {
+  height: 8px;
+}
+.screen .item-detail small,
+.screen .worker-title small,
+.screen .worker-stats span,
+.top-hud .stat small,
+.top-hud .quick-resources span {
+  font-size: 13px;
+  color: #edcda4;
+}
+.top-hud .brand h1 {
+  letter-spacing: 0.15em;
+}
+.top-hud .quick-resources span {
+  background-color: #2b1d1b;
+  border-color: #805038;
+}
+.top-hud .stat b {
+  color: #ffd27f;
+}
+.bottom-nav .nav-inner button {
+  font-size: clamp(11px, 1vw, 15px);
+}
+#screen-workers .watch-agent {
+  padding: 3px 7px;
+  font-size: 14px;
+}
+#screen-workers .gear-slot b {
+  font-size: 13px;
+}
+#screen-workers .watch-agent button {
+  font-size: 14px;
+}
+#screen-workers .watch-status {
+  max-height: 120px;
+}
+@media (min-width: 960px) {
+  .shell {
+    max-width: 1640px;
+  }
+  .screen-stack {
+    max-width: 1580px;
+  }
+  .top-hud {
+    grid-template-columns: 1fr 2fr 1.6fr;
+    gap: 12px;
+    padding: 8px;
+  }
+  .quick-resources {
+    grid-column: auto;
+  }
+  .top-hud .brand {
+    gap: 4px 14px;
+  }
+  .screen#screen-forge,
+  .screen#screen-workers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 28vw, 445px);
+    gap: 10px 18px;
+    align-items: start;
+  }
+  .screen#screen-forge {
+    align-items: center;
+  }
+  #screen-workers .field-watch {
+    display: contents;
+  }
+  #screen-workers > .exp-head {
+    grid-area: 1/2;
+  }
+  #screen-workers .field-watch > .exp-head {
+    grid-area: 1/1;
+  }
+  #screen-workers .field-watch .eyebrow,
+  #screen-workers > .exp-head .eyebrow {
+    display: none;
+  }
+  #screen-workers :is(.exp-head, .exp-head h2) {
+    margin: 0;
+  }
+  #screen-workers #field-mount {
+    grid-area: 2/1/7/2;
+    align-self: start;
+    max-height: calc(100dvh - 249px);
+    max-width: calc((100dvh - 249px) * 16 / 9);
+    margin: auto;
+  }
+  #screen-workers .watch-locations {
+    grid-area: 7/1;
+    margin: 0;
+    width: 48%;
+  }
+  #screen-workers .watch-controls {
+    grid-area: 7/1;
+    margin: 0;
+    width: 51%;
+    justify-self: end;
+  }
+  #screen-workers .watch-status {
+    grid-area: 2/2;
+    margin: 0;
+  }
+  #hire-note {
+    grid-area: 3/2;
+    margin: 0;
+    font-size: 13px;
+  }
+  #hire-classes {
+    grid-area: 4/2;
+    margin: 0;
+  }
+  #screen-workers #workers {
+    grid-area: 5/2/8/3;
+    max-height: calc(100dvh - 458px);
+    overflow: auto;
+    padding-right: 6px;
+    min-height: 155px;
+  }
+  #screen-workers .watch-controls button,
+  #screen-workers .watch-locations button {
+    padding: 4px;
+  }
+  #forge-mount {
+    max-width: calc((100dvh - 195px) * 16 / 9);
+    margin: auto;
+  }
+  #screen-forge .production {
+    padding: 12px 0;
+  }
+  #screen-forge .production #status {
+    font-size: 17px;
+  }
+  .screen .vista {
+    height: 147px;
+  }
+  #screen-workers .worker-title small {
+    display: block;
+  }
+}
+@media (max-width: 959px) {
+  .shell {
+    padding-inline: max(5px, env(safe-area-inset-left))
+      max(5px, env(safe-area-inset-right));
+  }
+  .screen#screen-forge,
+  .screen#screen-workers {
+    padding: 7px;
+  }
+  #forge-mount {
+    width: calc(100% + 10px);
+    margin: -4px -5px 0;
+  }
+  #screen-workers .field-watch {
+    margin: 0 -5px;
+    padding: 3px;
+  }
+  #screen-workers .field-watch .eyebrow,
+  #screen-workers > .exp-head .eyebrow {
+    display: none;
+  }
+  #screen-workers .field-watch > .exp-head {
+    margin: 4px 6px;
+  }
+  #screen-workers .watch-agent button {
+    min-height: 44px;
+  }
+  #screen-workers .watch-controls button,
+  #screen-workers .watch-locations button {
+    padding: 3px;
+    font-size: 13px;
+  }
+  .screen .production {
+    padding: 8px 4px;
+  }
+  #screen-forge .recipe-cost,
+  .top-hud .quick-resources span,
+  .top-hud .stat small {
+    font-size: 12px;
+  }
+  .top-hud {
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  .top-hud .quick-resources span {
+    padding: 3px 0;
+  }
+  .screen .watch-agent span {
+    font-size: 13px;
+  }
+  #screen-workers .watch-status {
+    max-height: 106px;
+  }
+}
+
+@media (min-width: 960px) {
+  #screen-workers #field-mount {
+    max-height: calc(100dvh - 274px);
+    max-width: calc((100dvh - 274px) * 16 / 9);
+  }
+  #screen-workers .watch-controls button,
+  #screen-workers .watch-locations button {
+    font-size: 13px;
+  }
+  #screen-workers #workers {
+    max-height: calc(100dvh - 489px);
+  }
+}
