@@ -1,5 +1,9 @@
 # ECHOS — Idle Blacksmith RPG
 
+## 0.8.0 • Living World
+
+Choose Вылазки to dispatch a team, then Рабочие to follow a route. On small screens open Отряд и найм to hire or equip individual workers. Select an item in Инвентарь to compare its bonus with the chosen worker’s gear. Лавка contains sales, settings and reset. See [art notes](ART.md) and [changes](CHANGELOG.md).
+
 Browser-first prototype of an idle blacksmith shop. Phaser 4.2.1 + TypeScript + Vite. Planned Android target via Capacitor (not configured).
 
 ## GitHub Pages

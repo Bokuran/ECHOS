@@ -1,0 +1,60 @@
+# Art production • 0.8
+
+Original PNGs from the owner are preserved in docs/references. The approved room and Bran remain in the original forge textures. Gate and clearing were resized to 960×540 WebP quality 88, with 27% indigo (26,27,79) blended into the forest. The landscape sheet was split into four quadrants with a two-pixel inset and encoded at quality 90.
+
+OpenAI ImageGen produced the cast reference and the other sheets using the prompts below. For world.webp, verify full alpha range, split equal cells, crop to the alpha >100 bounding box, resize with Lanczos to 144 px high (154 raised, 122 lowered, width limited to 186), align feet to (96,184) in 192 px cells, eight columns, WebP quality 92. Frames 0–3 are idle, 4–19 are profession and wildlife actions, 20–28 props, 29–44 visitors. Carry, pickup, approach, breathing, particles and falling use runtime compositing. Some walking poses have similar strides.
+
+### cast
+Средневековая кузница с видом на город, Средневековые жители и герои — пиксельный спрайт-лист
+
+Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the attached approved ECHOS blacksmith workshop and character references exactly in artistic direction, pixel density, crisp outlines, warm detailed shading, materials, lighting and character proportions. Side-view 2D game camera. Maintain visual consistency with all existing approved ECHOS assets. Create an actual game asset, not a concept mockup. No text, signatures, watermarks or interface elements. Square transparent reference sheet, exact 2x2 grid, four separate isolated full body sprites facing right with margin. Upper left stout bearded green lumberjack with axe, upper right burly miner with pickaxe lantern helmet and bag, lower left hooded olive green hunter with bow and quiver, lower right small brown deer. No ground.
+
+### lumberjack
+docs/references/cast.png
+
+Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the attached approved ECHOS blacksmith workshop and character references exactly in artistic direction, pixel density, crisp outlines, warm detailed shading, materials, lighting and character proportions. Side-view 2D game camera. Maintain visual consistency with all existing approved ECHOS assets. Create an actual game asset, not a concept mockup. No text, signatures, watermarks or interface elements. Output a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete character per cell. Identical scale, fixed bottom-center foot anchor, consistent anatomy, costume, palette and lighting. Generous padding and genuine transparent alpha background. No grid lines, labels, text, interface, scenery or cropped limbs. ONLY the lumberjack from reference facing right. First two poses walking with opposite legs forward then axe raised and axe swung down right
+
+### deer
+docs/references/cast.png
+
+Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the attached approved ECHOS blacksmith workshop and character references exactly in artistic direction, pixel density, crisp outlines, warm detailed shading, materials, lighting and character proportions. Side-view 2D game camera. Maintain visual consistency with all existing approved ECHOS assets. Create an actual game asset, not a concept mockup. No text, signatures, watermarks or interface elements. Output a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete character per cell. Identical scale, fixed bottom-center foot anchor, consistent anatomy, costume, palette and lighting. Generous padding and genuine transparent alpha background. No grid lines, labels, text, interface, scenery or cropped limbs. ONLY the deer from reference facing right. First two poses walking with opposite legs forward then grazing then leaping
+
+### land
+Солнечная лесная поляна с замком вдали, Средневековая кузница с видом на город
+
+Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the attached approved ECHOS blacksmith workshop and character references exactly in artistic direction, pixel density, crisp outlines, warm detailed shading, materials, lighting and character proportions. Side-view 2D game camera. Maintain visual consistency with all existing approved ECHOS assets. Create an actual game asset, not a concept mockup. No text, signatures, watermarks or interface elements. Wide 16:9 atlas of four full bleed background scenes in a precise 2 by 2 grid without borders. Each quadrant has identical horizontal walkable stone path at 82% height like reference. Top left sunny rural road past wheat fields windmill, top right hunting glade by forest stream sunset, bottom left timber framed mine entrance in mountains, bottom right inside mine blue crystals and warm lamps. No people or animals.
+
+### props
+Средневековая кузница с видом на город, Средневековые жители и герои — пиксельный спрайт-лист
+
+Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the attached approved ECHOS blacksmith workshop and character references exactly in artistic direction, pixel density, crisp outlines, warm detailed shading, materials, lighting and character proportions. Side-view 2D game camera. Maintain visual consistency with all existing approved ECHOS assets. Create an actual game asset, not a concept mockup. No text, signatures, watermarks or interface elements. Transparent 3 by 3 square atlas of isolated props centered in equal cells, ample gutter. Row one leafy oak tree, stump, tied logs. Row two ore boulder, basket of ore, minecart. Row three lantern, wooden crate, bundled pelts.
+
+### miner
+docs/references/cast.png
+
+Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the attached approved ECHOS blacksmith workshop and character references exactly in artistic direction, pixel density, crisp outlines, warm detailed shading, materials, lighting and character proportions. Side-view 2D game camera. Maintain visual consistency with all existing approved ECHOS assets. Create an actual game asset, not a concept mockup. No text, signatures, watermarks or interface elements. Output a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete character per cell. Identical scale, fixed bottom-center foot anchor, consistent anatomy, costume, palette and lighting. Generous padding and genuine transparent alpha background. No grid lines, labels, text, interface, scenery or cropped limbs. ONLY the miner from reference facing right. First two poses walking with opposite legs forward then pickaxe raised and pickaxe swung down right
+
+### huntress
+docs/references/cast.png
+
+Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the attached approved ECHOS blacksmith workshop and character references exactly in artistic direction, pixel density, crisp outlines, warm detailed shading, materials, lighting and character proportions. Side-view 2D game camera. Maintain visual consistency with all existing approved ECHOS assets. Create an actual game asset, not a concept mockup. No text, signatures, watermarks or interface elements. Output a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete character per cell. Identical scale, fixed bottom-center foot anchor, consistent anatomy, costume, palette and lighting. Generous padding and genuine transparent alpha background. No grid lines, labels, text, interface, scenery or cropped limbs. ONLY the huntress from reference facing right. First two poses walking with opposite legs forward then aiming bow then releasing
+
+### knight
+Средневековые жители и герои — пиксельный спрайт-лист
+
+Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the attached approved ECHOS blacksmith workshop and character references exactly in artistic direction, pixel density, crisp outlines, warm detailed shading, materials, lighting and character proportions. Side-view 2D game camera. Maintain visual consistency with all existing approved ECHOS assets. Create an actual game asset, not a concept mockup. No text, signatures, watermarks or interface elements. Output a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete character per cell. Identical scale, fixed bottom-center foot anchor, consistent anatomy, costume, palette and lighting. Generous padding and genuine transparent alpha background. No grid lines, labels, text, interface, scenery or cropped limbs. ONLY the knight from quadrant 2 repeated facing right. Walk cycle stride, passing feet, other stride, lean forward inspecting wares.
+
+### archer
+Средневековые жители и герои — пиксельный спрайт-лист
+
+Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the attached approved ECHOS blacksmith workshop and character references exactly in artistic direction, pixel density, crisp outlines, warm detailed shading, materials, lighting and character proportions. Side-view 2D game camera. Maintain visual consistency with all existing approved ECHOS assets. Create an actual game asset, not a concept mockup. No text, signatures, watermarks or interface elements. Output a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete character per cell. Identical scale, fixed bottom-center foot anchor, consistent anatomy, costume, palette and lighting. Generous padding and genuine transparent alpha background. No grid lines, labels, text, interface, scenery or cropped limbs. ONLY the archer from quadrant 3 repeated facing right. Walk cycle stride, passing feet, other stride, lean forward inspecting wares.
+
+### merchant
+Средневековые жители и герои — пиксельный спрайт-лист
+
+Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the attached approved ECHOS blacksmith workshop and character references exactly in artistic direction, pixel density, crisp outlines, warm detailed shading, materials, lighting and character proportions. Side-view 2D game camera. Maintain visual consistency with all existing approved ECHOS assets. Create an actual game asset, not a concept mockup. No text, signatures, watermarks or interface elements. Output a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete character per cell. Identical scale, fixed bottom-center foot anchor, consistent anatomy, costume, palette and lighting. Generous padding and genuine transparent alpha background. No grid lines, labels, text, interface, scenery or cropped limbs. ONLY the merchant from quadrant 1 repeated facing right. Walk cycle stride, passing feet, other stride, lean forward inspecting wares.
+
+### maid
+Средневековые жители и герои — пиксельный спрайт-лист
+
+Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the attached approved ECHOS blacksmith workshop and character references exactly in artistic direction, pixel density, crisp outlines, warm detailed shading, materials, lighting and character proportions. Side-view 2D game camera. Maintain visual consistency with all existing approved ECHOS assets. Create an actual game asset, not a concept mockup. No text, signatures, watermarks or interface elements. Output a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete character per cell. Identical scale, fixed bottom-center foot anchor, consistent anatomy, costume, palette and lighting. Generous padding and genuine transparent alpha background. No grid lines, labels, text, interface, scenery or cropped limbs. ONLY the maid from quadrant 4 repeated facing right. Walk cycle stride, passing feet, other stride, lean forward inspecting wares.
