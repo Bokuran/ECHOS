@@ -26,3 +26,6 @@ html{scroll-padding-bottom:100px}body{min-height:100dvh;background:#171c1b}.shel
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 .field-watch{margin:12px 0;padding:10px;border:1px solid #525b46;background:#252e27;border-radius:10px}.field-watch h2{font-size:17px}.field-watch #field-mount{aspect-ratio:16/9;width:100%;overflow:hidden;border:1px solid #555d4b;border-radius:6px;background:#283d34}.field-watch #game{max-height:none;width:100%;height:auto}.watch-locations,.watch-controls{margin-top:8px;display:flex;gap:5px}.watch-locations button,.watch-controls button{flex:1;min-height:44px;font-size:12px;padding:5px}.watch-agent{display:grid;grid-template-columns:1fr auto;gap:3px;padding:8px;border-bottom:1px solid #495343;font-size:12px}.watch-agent span{color:#dfc38d}.watch-agent small{color:#bbc6b2}.watch-status{margin-top:6px}.game-mount{width:100%;min-width:0} @media(max-width:480px){.field-watch{padding:7px}.watch-agent{grid-template-columns:1fr}.watch-locations button{font-size:11px}}
+
+/* v0.7: reuse the same item texture in the DOM inventory. */
+.atlas-icon{display:inline-block;width:40px;height:40px;flex-shrink:0;background-size:600px 720px;background-repeat:no-repeat;image-rendering:pixelated}.common-ico:has(.atlas-icon){padding:0;display:grid;place-items:center;overflow:hidden}

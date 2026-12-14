@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { createState, step, upgrade, upgradeCost, canUpgrade, progress, smithPose, expeditionPose, reservedShelfSlots, RECIPES, RESOURCES, RESOURCE_NAMES, EXPEDITIONS, RESUPPLY_RESERVE, recipeCost, idleReason, expeditionBlockReason, sendExpedition, hireCost, canHire, hireWorker, CLASS_NAMES, activeExpedition, sendAvailableWorkers, selectWorker, workerStats, workerBusy, expeditionQuote, reserveItem, listItem, equipItem, unequipItem, ITEM_STAT, STAT_NAMES, KINDS, MAX_WORKERS, type Item, type Destination, type Resource, type Kind, type State } from './rules';
+import { ForgeArt, forgeItemIcon } from './forge-art';
 import './style.css';
 const W=640,H=360;
 let state:State=createState();
@@ -70,12 +71,14 @@ class ForgeScene extends Phaser.Scene {
   private live!:Phaser.GameObjects.Graphics;
   private labels:Phaser.GameObjects.Text[]=[];
   private lastHud=0;
+  private art?:ForgeArt;
   constructor(){super('forge');}
+  preload(){ForgeArt.preload(this);}
   create(){
     this.background=this.add.graphics();this.live=this.add.graphics().setDepth(1);
-    this.drawRoom();
+    if(ForgeArt.available(this)){this.art=new ForgeArt(this);this.background.setVisible(false);el('visual-version').textContent='IDLE BLACKSMITH RPG · 0.7';}else this.drawRoom();
     const text=(x:number,y:number,s:string,size=10)=>this.add.text(x,y,s,{fontFamily:'monospace',fontSize:`${size}px`,color:'#e4c594',stroke:'#211c18',strokeThickness:3}).setOrigin(.5).setDepth(2);
-    text(90,67,'ПЕЧЬ');text(254,67,'НАКОВАЛЬНЯ');text(458,67,'ВИТРИНА');text(595,67,'ВХОД');text(350,216,'СУНДУК',8);
+    if(!this.art){text(90,67,'ПЕЧЬ');text(254,67,'НАКОВАЛЬНЯ');text(458,67,'ВИТРИНА');text(595,67,'ВХОД');text(350,216,'СУНДУК',8);}
     for(let i=0;i<3;i++)this.labels.push(text(0,0,'',9));
     el('engine').textContent='Phaser '+Phaser.VERSION;
     renderUI();
@@ -108,8 +111,9 @@ class ForgeScene extends Phaser.Scene {
   }
   update(_time:number,delta:number){
     step(state,Math.min(delta/1000,.1));
-    if(activeTab==='workers'){this.background.setVisible(false);this.labels.forEach(l=>l.setVisible(false));drawField(this.live,state,watchResource);if(_time-this.lastHud>200){renderUI();this.lastHud=_time;}return;}
-    if(activeTab!=='forge'){if(_time-this.lastHud>200){renderUI();this.lastHud=_time;}return;}
+    if(activeTab==='workers'){this.art?.hide();this.background.setVisible(false);this.labels.forEach(l=>l.setVisible(false));drawField(this.live,state,watchResource);if(_time-this.lastHud>200){renderUI();this.lastHud=_time;}return;}
+    if(activeTab!=='forge'){this.art?.hide();if(_time-this.lastHud>200){renderUI();this.lastHud=_time;}return;}
+    if(this.art){this.background.setVisible(false);this.labels.forEach(l=>l.setVisible(false));this.art.draw(state,this.live);if(_time-this.lastHud>200){renderUI();this.lastHud=_time;}return;}
     this.background.setVisible(true);
     const s=state,g=this.live,t=s.time;g.clear();
     // Warm flickering embers and glowing ingot.
@@ -173,7 +177,7 @@ const markupCache=new Map<string,string>();
 function markup(id:string,html:string){if(markupCache.get(id)!==html){el(id).innerHTML=html;markupCache.set(id,html);}}
 const slots:Record<Kind,string>={sword:'Оружие',armor:'Броня',ring:'Аксессуар'};
 function itemBonus(i:Item){return `+${i.bonus} ${STAT_NAMES[ITEM_STAT[i.kind]].toLowerCase()}`;}
-function itemLine(i:Item){return `<span class="ico common-ico">${RECIPES[i.kind].icon}</span><div class="item-detail"><b>${RECIPES[i.kind].name}</b><small>Обычное · ${itemBonus(i)}</small><span class="price">${i.price} ◈</span></div>`;}
+function itemLine(i:Item){return `<span class="ico common-ico">${forgeItemIcon(i.kind,RECIPES[i.kind].icon)}</span><div class="item-detail"><b>${RECIPES[i.kind].name}</b><small>Обычное · ${itemBonus(i)}</small><span class="price">${i.price} ◈</span></div>`;}
 function renderWorkers(){
   const s=state,selected=s.workers.find(w=>w.id===s.selectedWorker);
   el('worker-count').textContent=`${s.workers.length}/${MAX_WORKERS}`;
