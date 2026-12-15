@@ -1,0 +1,19 @@
+Create a production-ready walking sprite sheet for the exact character shown in the attached reference image. Preserve the character's identity, facial features, hairstyle, clothing, accessories, anatomy, body proportions, color palette and pixel-art rendering style.
+
+ Create four sequential frames of a seamless right-facing walking cycle in reading order:
+
+ Frame 1: right foot forward contact, left foot behind.
+
+ Frame 2: left leg passes underneath the body while the right leg supports the weight.
+
+ Frame 3: left foot forward contact, right foot behind, with the opposite arm swing.
+
+ Frame 4: right leg passes underneath the body while the left leg supports the weight.
+
+ The four frames must represent distinct consecutive phases of locomotion, not repeated poses.
+
+ Maintain a consistent torso, head size, anatomy, camera angle and character scale. Preserve a stable ground baseline and root anchor. Natural alternating arm motion appropriate to the character's equipment. Relaxed walking posture, looking forward.
+
+ This is a WALK animation only. Do not depict inspecting merchandise, thinking, crouching, aiming, attacking, standing still or posing with a hand against the chin.
+
+ Output a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells. One complete character per cell. Identical pixel density. Generous padding. Genuine transparent alpha background. No grid lines, labels, text, interface, scenery, shadows or cropped limbs.

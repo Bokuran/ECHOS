@@ -151,4 +151,9 @@ const sharp = require("sharp"),
     create: { width: 1536, height: 1536, channels: 4, background: "#00000000" },
   }).composite(layers);
   await sheet.webp({ lossless: true }).toFile("src/art/motion.webp");
+  require("node:child_process").execFileSync(
+    "python",
+    ["-X", "utf8", "tools/pack.py"],
+    { stdio: "inherit" },
+  );
 })();

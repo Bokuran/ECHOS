@@ -1,3 +1,4 @@
+import { activity, footfall, clips } from "./clips";
 import Phaser from "phaser";
 import {
   journey,
@@ -70,14 +71,23 @@ export class World {
   ) {
     this.hide();
     g.clear().setDepth(10);
-    const put = (f: number | string, x: number, y: number, size: number) => {
+    const put = (
+      f: number | string,
+      x: number,
+      y: number,
+      size: number,
+      atlas = "world",
+    ) => {
       const i = this.used++,
         bg = typeof f === "string";
       const o = (this.pool[i] ??= this.scene.add.image(0, 0, "world"));
+      const key = bg ? f : atlas;
+      if (o.texture.key !== key) o.setTexture(key, bg ? 0 : f);
+      else if (!bg && Number(o.frame.name) !== f) o.setFrame(f);
       o.setCrop()
         .setName("")
         .setVisible(true)
-        .setTexture(bg ? f : "world", bg ? 0 : f)
+
         .setPosition(x, y)
         .setOrigin(0.5, bg ? 0.5 : 184 / 192)
         .setDepth(2 + i * 0.01)
@@ -125,10 +135,10 @@ export class World {
         y = p.y,
         site = p.siteX - cam;
       const t = p.trip.duration - p.trip.remaining;
-      const active = w >= 0.1 && w < 0.76,
+      const motion = activity(r, w, p.worldX, p.carrying, p.travel, t),
         fall = smooth((w - 0.76) / 0.08);
       const beat = (clamp((w - 0.1) / 0.66) * 8) % 1;
-      const strike = active && beat >= 0.53 && beat < 0.77;
+      const strike = motion.impact;
       const cargo = [22, 24, 28][r];
       const spot = site + (r === 1 ? 73 : 62);
       if (p.trip.resource === k && spot < 790 && spot > -360) {
@@ -158,19 +168,24 @@ export class World {
         else if (r === 2 && w < 0.83) {
           const flee = clamp((w - 0.62) / 0.21);
           const grazing = w > 0.31 && !flee;
-          const deerX = spot + 78 + Math.min(1, w / 0.31) * 26 + flee * 330;
+          const deerX = spot + 12 + Math.min(1, w / 0.31) * 92 + flee * 330;
+          const deer = flee
+            ? 19
+            : grazing
+              ? 137
+              : w === 0
+                ? 3
+                : clips.deer.walk[footfall(deerX, 9)];
           put(
-            flee ? 19 : grazing ? 18 : 16 + (Math.floor(t * 5) % 2),
+            deer,
             deerX,
             y - 4 - 25 * Math.abs(Math.sin(flee * 10)),
-            grazing ? 59 : 76,
+            76,
+            deer >= 64 ? "motion" : "world",
           ).setAlpha(1 - smooth((w - 0.79) / 0.04));
-          if (w > 0.6 && w < 0.64)
-            g.fillStyle(0xffedb5).fillRect(
-              x + 39 + (w - 0.6) * 2550,
-              y - 76,
-              24,
-              2,
+          if (motion.arrow)
+            put(116, x + 37 + (w - 0.6) * 3150, y - 80, 112, "motion").setDepth(
+              9,
             );
         }
         if (strike && r !== 2)
@@ -188,66 +203,22 @@ export class World {
           }
       }
       if (x < -100 || x > 740) continue;
-      const walk = p.stage !== "gather" || w < 0.1;
-      const stride = Math.floor((p.worldX + 12) / 17) % 4;
-      let action = 4;
-      if (walk) action = p.carrying ? 3 - stride : stride;
-      else if (active)
-        action =
-          r === 2
-            ? w < 0.33
-              ? 4
-              : w < 0.6
-                ? 5
-                : w < 0.7
-                  ? 6
-                  : 4
-            : beat < 0.18 || beat > 0.86
-              ? 4
-              : beat < 0.53
-                ? 5
-                : 6;
-      const scoop = w > 0.84 && w < 0.94;
-      if (scoop && r !== 2) action = 6;
       const depth = 5 + y / 100;
-      const unloaded = p.carrying && p.travel < 0.042;
-      const loaded = w > 0.967 && !unloaded;
       const opacity =
         (p.trip.resource === k ? 1 : 1 - smooth((p.worldX - 1020) / 130)) *
         smooth(t / 0.3) *
         smooth(p.trip.remaining / 0.3);
-      const frame = loaded ? 48 + r * 4 + (walk ? action : 1) : 8 * r + action;
+      const frame = motion.frame;
       g.fillStyle(0x261423, 0.36 * opacity).fillEllipse(x, y, 74, 9);
-      put(frame, x, y, 112)
-        .setTexture("motion", frame)
+      put(frame, x, y, 112, "motion")
         .setDepth(depth)
         .setFlipX(p.carrying)
-        .setAngle(
-          scoop && r === 2
-            ? 5
-            : action === 4 && !loaded
-              ? [0, 0, -1, -1, 0, 0, 1, 1][Math.floor(t * 4) % 8]
-              : 0,
-        )
         .setAlpha(opacity)
         .setName("worker-" + (p.trip.workerId ?? "base"));
-      if (w > 0.81 && !loaded) {
-        const lift = smooth((w - 0.88) / 0.087);
-        const drop = smooth(1 - p.travel / 0.042);
-        const hand = (unloaded ? -1 : 1) * [20, 16, 16][r];
-        put(
-          cargo,
-          x + 48 * (1 - lift) + hand * lift - 65 * drop,
-          y - 47 * lift * (1 - drop),
-          45,
-        )
-          .setDepth(depth + 0.001)
-          .setAlpha(
-            smooth((w - 0.81) / 0.04) *
-              (1 - drop) *
-              (p.trip.resource === k ? 1 : 1 - smooth((p.worldX - 1020) / 130)),
-          );
-      }
+      if (w > 0.79 && w < 0.83 && !p.carrying)
+        put(cargo, x + 39, y, 45)
+          .setDepth(depth - 0.001)
+          .setAlpha(smooth((w - 0.79) / 0.04) * opacity);
     }
   }
 }

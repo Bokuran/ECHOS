@@ -502,7 +502,7 @@ body {
   .screen#screen-forge,
   .screen#screen-workers {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(340px, 28vw, 445px);
+    grid-template-columns: minmax(0, 1fr) clamp(312px, 25vw, 418px);
     gap: 10px 18px;
     align-items: start;
   }
@@ -650,5 +650,200 @@ body {
   }
   #screen-workers #workers {
     max-height: calc(100dvh - 489px);
+  }
+}
+#lab {
+  max-width: 1180px;
+  margin: auto;
+  padding: 14px;
+}
+#lab header,
+#lab .labbar,
+#strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#lab header {
+  justify-content: space-between;
+}
+#lab small,
+#lab a,
+#lab output {
+  color: #f6cb81;
+}
+#lab .labbar label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#lab .labbar select {
+  width: auto;
+  padding-inline: 10px;
+}
+#lab input[type="number"] {
+  background: #291915;
+  color: #ffdf91;
+  border: 1px solid #966336;
+  width: 60px;
+  font-size: 16px;
+  padding: 8px;
+}
+#lab #game {
+  max-width: calc((100dvh - 295px) * 16 / 9);
+  margin: 10px auto;
+}
+#strip {
+  margin-top: 10px;
+}
+#lab #strip button {
+  min-width: 72px;
+}
+:focus-visible {
+  outline: 2px solid #ffdc72;
+  outline-offset: 2px;
+}
+#screen-bag .tile {
+  box-shadow:
+    inset 0 0 0 2px #24161a,
+    inset 0 0 14px #a47440;
+}
+#screen-shop #log {
+  color: #ebcfa5;
+  max-height: 34dvh;
+  overflow: auto;
+}
+#screen-shop .person,
+#screen-shop .item,
+#screen-bag .item {
+  border-color: #9c6941;
+  background: linear-gradient(115deg, #492c20, #261b1c);
+}
+#screen-shop .person small,
+#screen-bag .item-compare {
+  color: #efd69d;
+}
+#gear-target {
+  color: #ffe7ab;
+  background: #31201c;
+  border: 1px solid #956637;
+  min-height: 44px;
+}
+#gear-target option {
+  background: #27191a;
+}
+#screen-workers .gear-slot,
+#screen-workers .worker-route {
+  background: #251919;
+  border-color: #785039;
+}
+button:active:not(:disabled) {
+  filter: brightness(1.15);
+}
+@media (max-width: 740px) {
+  #lab {
+    padding: 5px;
+  }
+  #lab .labbar {
+    gap: 7px;
+  }
+  #lab h1 {
+    font-size: 20px;
+  }
+  #lab .labbar label {
+    font-size: 12px;
+    flex: 1;
+  }
+  #lab .labbar select {
+    min-width: 120px;
+    width: 100%;
+    font-size: 13px;
+  }
+  #lab #game {
+    max-width: 100%;
+  }
+}
+
+.nav-icon img {
+  width: 31px;
+  height: 27px;
+  filter: drop-shadow(0 2px 1px #170f0b);
+}
+.bottom-nav button[aria-current="page"] {
+  background: linear-gradient(100deg, #69191a, #a43922 52%, #69191a);
+  box-shadow:
+    inset 0 0 0 2px #662317,
+    inset 0 0 0 3px #c0803b;
+}
+#screen-bag .tile,
+.route-card,
+.worker-card,
+.stat {
+  box-shadow:
+    inset 0 1px #e8ab5940,
+    inset 0 -3px #140d0e66,
+    0 2px 3px #13080655;
+}
+.route-card > b,
+.worker-title b,
+.item-detail b {
+  color: #ffdc91;
+}
+#log p {
+  border-left: 2px solid #aa6d39;
+  padding: 3px 8px;
+  line-height: 1.45;
+}
+#screen-shop #customers .person {
+  border-left: 4px solid #cc8e43;
+}
+.screen button:disabled {
+  opacity: 0.68;
+}
+#screen-workers .watch-agent:has(button.active) {
+  border-color: #e49a50;
+  background: linear-gradient(100deg, #54251d, #27191b);
+}
+#screen-trips .route-agent,
+#screen-workers .gear-slot {
+  background: linear-gradient(#2c1e19, #20171a);
+  border: 1px solid #815437;
+}
+#screen-bag select,
+#screen-workers select,
+#lab select {
+  color-scheme: dark;
+  background-color: #38251f;
+}
+#screen-bag option,
+#screen-workers option,
+#lab option {
+  background: #33211e;
+}
+@media (min-width: 960px) {
+  .bottom-nav .nav-inner button {
+    font-size: 14px;
+  }
+  .screen small,
+  .screen .recipe-cost {
+    font-size: 14px;
+  }
+  #screen-workers .watch-status small {
+    font-size: 13px;
+  }
+}
+@media (max-width: 480px) {
+  .screen .worker-card small,
+  .screen .route-card small,
+  .screen .item small,
+  .screen #customers small {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .bottom-nav .nav-inner button {
+    padding-inline: 1px;
+    font-size: clamp(11px, 3vw, 13px);
   }
 }

@@ -36,7 +36,7 @@ fs.mkdirSync(process.env.CAPTURE_DIR || "screenshots", { recursive: true });
           ({ k, speed, rate }) => {
             game.loop.sleep();
             let s = echos.getState();
-            let seed = 9;
+            let seed = 3;
             Math.random = () =>
               (seed = (seed * 16807) % 2147483647) / 2147483647;
             s.speed = speed;
@@ -62,11 +62,36 @@ fs.mkdirSync(process.env.CAPTURE_DIR || "screenshots", { recursive: true });
               }
             }
             window.data = [];
+            // Production shares a serial between items and visitors. Rotate visual
+            // identities in this fixture so a craft cannot skip an entire skin.
+            const cast = new WeakSet();
+            let nextSkin = 10000;
             window.capture = (i) => {
+              // Keep a fixture sample of every recipe available for all four buyer types.
+              if (k === "forge") {
+                for (const c of s.customers)
+                  if (!cast.has(c)) {
+                    c.id = nextSkin++;
+                    cast.add(c);
+                  }
+                for (const kind of ["sword", "armor", "ring"])
+                  if (
+                    s.shelf.length < 5 &&
+                    !s.shelf.some((item) => item.kind === kind)
+                  )
+                    s.shelf.push({
+                      id:
+                        5000 + i * 3 + ["sword", "armor", "ring"].indexOf(kind),
+                      kind,
+                      price: 15,
+                      quality: "common",
+                      bonus: 1,
+                    });
+              }
               game.step(1000 + (i * 1000) / rate, 1000 / rate);
               const a = game.scene.scenes[0],
                 actors = a.children.list
-                  .filter((o) => o.visible && o.texture?.key === "motion")
+                  .filter((o) => o.visible && /^(worker|visitor)-/.test(o.name))
                   .map((o) => [o.frame.name, o.x, o.y, o.scaleX, o.name]);
               data.push([
                 s.time,
@@ -75,6 +100,13 @@ fs.mkdirSync(process.env.CAPTURE_DIR || "screenshots", { recursive: true });
                 actors,
                 s.completedTrips,
                 a.world.cam,
+                k === "forge"
+                  ? [
+                      a.art.smith.texture.key,
+                      a.art.smith.frame.name,
+                      a.art.smith.scaleX,
+                    ]
+                  : null,
               ]);
               return game.canvas.toDataURL("image/jpeg", 0.92).split(",")[1];
             };
@@ -132,6 +164,22 @@ fs.mkdirSync(process.env.CAPTURE_DIR || "screenshots", { recursive: true });
             f[3].every((o) => o[3] === (k === "forge" ? 0.76 : 112 / 144)),
           ),
         );
+        if (k === "forge")
+          assert(
+            d.every((f) => f[6][2] === 1) &&
+              d.some(
+                (f) =>
+                  f[6][0] === "motion" && +f[6][1] >= 117 && +f[6][1] <= 120,
+              ),
+          );
+        if (k === "forge")
+          for (let j = 0; j < 4; j++)
+            assert(
+              d.some((row) =>
+                row[3].some((o) => +o[0] >= 80 + j * 4 && +o[0] < 84 + j * 4),
+              ),
+              "missing paid visit " + j,
+            );
         assert(!errors.length);
         await p.close();
       }

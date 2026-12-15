@@ -682,5 +682,2028 @@
     "technical_checks_passed": true
   },
   "technical_checks_passed": true,
-  "in_engine_review": "pending"
+  "in_engine_review": "0.8.2 Chrome, Phaser Animation Lab and gameplay. See docs/ASSET_AUDIT.md",
+  "version": "0.8.2",
+  "motion": {
+    "file": "motion.webp",
+    "size": [
+      1536,
+      4032
+    ],
+    "cell": 192,
+    "pivot": [
+      96,
+      184
+    ],
+    "legacy": "tools/motion.cjs slots 0-59",
+    "generator": "OpenAI ImageGen with individual ECHOS references",
+    "sheets": {
+      "merchant-walk": {
+        "references": [
+          "docs/references/082/merchant.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/merchant-walk.png",
+        "sha256": "43f8b6407230cb8aab94070b7c4a2240233cfbb8ca210de3b436f5aa2882ebae",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nCreate a production-ready walking sprite sheet for the exact character shown in the attached reference image. Preserve the character's identity, facial features, hairstyle, clothing, accessories, anatomy, body proportions, color palette and pixel-art rendering style.\n\n Create four sequential frames of a seamless right-facing walking cycle in reading order:\n\n Frame 1: right foot forward contact, left foot behind.\n\n Frame 2: left leg passes underneath the body while the right leg supports the weight.\n\n Frame 3: left foot forward contact, right foot behind, with the opposite arm swing.\n\n Frame 4: right leg passes underneath the body while the left leg supports the weight.\n\n The four frames must represent distinct consecutive phases of locomotion, not repeated poses.\n\n Maintain a consistent torso, head size, anatomy, camera angle and character scale. Preserve a stable ground baseline and root anchor. Natural alternating arm motion appropriate to the character's equipment. Relaxed walking posture, looking forward.\n\n This is a WALK animation only. Do not depict inspecting merchandise, thinking, crouching, aiming, attacking, standing still or posing with a hand against the chin.\n\n Output a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells. One complete character per cell. Identical pixel density. Generous padding. Genuine transparent alpha background. No grid lines, labels, text, interface, scenery, shadows or cropped limbs.\nOnly the merchant in the first reference. The second reference is Bran for leg movement and foot positions ONLY. Copy his distinct stride phases including tightly crossed feet during passing. Both hands always BELOW the waist, swinging freely, no hand on straps. Show alternating arms and different boots in front, with shoe treads on the near forward foot. Same side view throughout.",
+        "frames": [
+          {
+            "frame": 64,
+            "hip": 320,
+            "sole": 584,
+            "sourceBox": [
+              149,
+              27,
+              503,
+              584
+            ],
+            "ratio": 0.25446,
+            "height": 143,
+            "eye": 136
+          },
+          {
+            "frame": 65,
+            "hip": 310,
+            "sole": 583,
+            "sourceBox": [
+              142,
+              27,
+              458,
+              583
+            ],
+            "ratio": 0.2567,
+            "height": 144,
+            "eye": 136
+          },
+          {
+            "frame": 66,
+            "hip": 318,
+            "sole": 581,
+            "sourceBox": [
+              152,
+              26,
+              520,
+              581
+            ],
+            "ratio": 0.25618,
+            "height": 143,
+            "eye": 136
+          },
+          {
+            "frame": 67,
+            "hip": 314,
+            "sole": 584,
+            "sourceBox": [
+              137,
+              26,
+              459,
+              584
+            ],
+            "ratio": 0.2567,
+            "height": 144,
+            "eye": 136
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "merchant-parcel": {
+        "references": [
+          "docs/references/082/merchant.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/merchant-parcel.png",
+        "sha256": "6eeb8544f15b954d47ee0af500a154ab58c2adcfce0f215e1563ca9ce5c9830c",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nOnly the merchant from the first two references. Edit the attached exact walk cycle of the same subject. Preserve the four distinct leg phases and facial expression. Change ONLY arms and hands to be holding a medium tan kraft paper parcel wrapped with a deep red ribbon in both hands at waist level throughout. Hands clearly support the bottom of the parcel. Third image is for leg poses only. Differentiate the two passing steps: one heel raised behind, opposite knee lifted in front. Same parcel in each frame.",
+        "frames": [
+          {
+            "frame": 80,
+            "hip": 319,
+            "sole": 580,
+            "sourceBox": [
+              152,
+              24,
+              508,
+              580
+            ],
+            "ratio": 0.25503,
+            "height": 142,
+            "eye": 133
+          },
+          {
+            "frame": 81,
+            "hip": 309,
+            "sole": 580,
+            "sourceBox": [
+              157,
+              24,
+              486,
+              580
+            ],
+            "ratio": 0.25727,
+            "height": 143,
+            "eye": 133
+          },
+          {
+            "frame": 82,
+            "hip": 323,
+            "sole": 580,
+            "sourceBox": [
+              154,
+              24,
+              519,
+              580
+            ],
+            "ratio": 0.25503,
+            "height": 142,
+            "eye": 133
+          },
+          {
+            "frame": 83,
+            "hip": 314,
+            "sole": 580,
+            "sourceBox": [
+              155,
+              24,
+              496,
+              580
+            ],
+            "ratio": 0.25727,
+            "height": 143,
+            "eye": 133
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "knight-walk": {
+        "references": [
+          "docs/references/082/knight.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/knight-walk.png",
+        "sha256": "b935ca83f67bd1782e2bfb964a5bb25af344598af29bfeb3db549493eb46e23d",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nCreate a production-ready walking sprite sheet for the exact character shown in the attached reference image. Preserve the character's identity, facial features, hairstyle, clothing, accessories, anatomy, body proportions, color palette and pixel-art rendering style.\n\n Create four sequential frames of a seamless right-facing walking cycle in reading order:\n\n Frame 1: right foot forward contact, left foot behind.\n\n Frame 2: left leg passes underneath the body while the right leg supports the weight.\n\n Frame 3: left foot forward contact, right foot behind, with the opposite arm swing.\n\n Frame 4: right leg passes underneath the body while the left leg supports the weight.\n\n The four frames must represent distinct consecutive phases of locomotion, not repeated poses.\n\n Maintain a consistent torso, head size, anatomy, camera angle and character scale. Preserve a stable ground baseline and root anchor. Natural alternating arm motion appropriate to the character's equipment. Relaxed walking posture, looking forward.\n\n This is a WALK animation only. Do not depict inspecting merchandise, thinking, crouching, aiming, attacking, standing still or posing with a hand against the chin.\n\n Output a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells. One complete character per cell. Identical pixel density. Generous padding. Genuine transparent alpha background. No grid lines, labels, text, interface, scenery, shadows or cropped limbs.\nOnly the knight in the first reference. The second reference is Bran for leg movement and foot positions ONLY. Copy his distinct stride phases including tightly crossed feet during passing. Both hands always BELOW waist, swinging freely. Show alternating arms and different boots in front, with shoe treads on the near forward foot. Same side view throughout.",
+        "frames": [
+          {
+            "frame": 68,
+            "hip": 332,
+            "sole": 578,
+            "sourceBox": [
+              128,
+              32,
+              509,
+              578
+            ],
+            "ratio": 0.26211,
+            "height": 143,
+            "eye": 124
+          },
+          {
+            "frame": 69,
+            "hip": 308,
+            "sole": 581,
+            "sourceBox": [
+              113,
+              30,
+              403,
+              581
+            ],
+            "ratio": 0.26258,
+            "height": 146,
+            "eye": 124
+          },
+          {
+            "frame": 70,
+            "hip": 320,
+            "sole": 582,
+            "sourceBox": [
+              128,
+              31,
+              524,
+              582
+            ],
+            "ratio": 0.25983,
+            "height": 143,
+            "eye": 124
+          },
+          {
+            "frame": 71,
+            "hip": 311,
+            "sole": 582,
+            "sourceBox": [
+              98,
+              27,
+              436,
+              582
+            ],
+            "ratio": 0.26201,
+            "height": 145,
+            "eye": 124
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "knight-parcel": {
+        "references": [
+          "docs/references/082/knight.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/knight-parcel.png",
+        "sha256": "553a9cbaa0cfb66e1e404c5e01a86cb9e3bc400add8ee980d1cb518959421172",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nOnly the knight from the first two references. Edit the attached exact walk cycle of the same subject. Preserve the four distinct leg phases and facial expression. Change ONLY arms and hands to be holding a medium tan kraft paper parcel wrapped with a deep red ribbon in both hands at waist level throughout. Hands clearly support the bottom of the parcel. Third image is for leg poses only. Differentiate the two passing steps: one heel raised behind, opposite knee lifted in front. Same parcel in each frame.",
+        "frames": [
+          {
+            "frame": 84,
+            "hip": 332,
+            "sole": 579,
+            "sourceBox": [
+              149,
+              29,
+              492,
+              579
+            ],
+            "ratio": 0.26096,
+            "height": 144,
+            "eye": 123
+          },
+          {
+            "frame": 85,
+            "hip": 316,
+            "sole": 584,
+            "sourceBox": [
+              107,
+              29,
+              450,
+              584
+            ],
+            "ratio": 0.2603,
+            "height": 145,
+            "eye": 123
+          },
+          {
+            "frame": 86,
+            "hip": 331,
+            "sole": 584,
+            "sourceBox": [
+              132,
+              31,
+              521,
+              584
+            ],
+            "ratio": 0.25813,
+            "height": 143,
+            "eye": 123
+          },
+          {
+            "frame": 87,
+            "hip": 314,
+            "sole": 584,
+            "sourceBox": [
+              102,
+              31,
+              448,
+              584
+            ],
+            "ratio": 0.2603,
+            "height": 144,
+            "eye": 123
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "archer-walk": {
+        "references": [
+          "docs/references/082/archer.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/archer-walk.png",
+        "sha256": "9aed5f5431bf5547ad7b483e297e87bd517fea17cbd5c0949c90bf24175c5b3b",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nCreate a production-ready walking sprite sheet for the exact character shown in the attached reference image. Preserve the character's identity, facial features, hairstyle, clothing, accessories, anatomy, body proportions, color palette and pixel-art rendering style.\n\n Create four sequential frames of a seamless right-facing walking cycle in reading order:\n\n Frame 1: right foot forward contact, left foot behind.\n\n Frame 2: left leg passes underneath the body while the right leg supports the weight.\n\n Frame 3: left foot forward contact, right foot behind, with the opposite arm swing.\n\n Frame 4: right leg passes underneath the body while the left leg supports the weight.\n\n The four frames must represent distinct consecutive phases of locomotion, not repeated poses.\n\n Maintain a consistent torso, head size, anatomy, camera angle and character scale. Preserve a stable ground baseline and root anchor. Natural alternating arm motion appropriate to the character's equipment. Relaxed walking posture, looking forward.\n\n This is a WALK animation only. Do not depict inspecting merchandise, thinking, crouching, aiming, attacking, standing still or posing with a hand against the chin.\n\n Output a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells. One complete character per cell. Identical pixel density. Generous padding. Genuine transparent alpha background. No grid lines, labels, text, interface, scenery, shadows or cropped limbs.\nOnly the archer in the first reference. The second reference is Bran for leg movement and foot positions ONLY. Copy his distinct stride phases including tightly crossed feet during passing. Both hands always BELOW the waist, swinging freely, no hand on straps. Show alternating arms and different boots in front, with shoe treads on the near forward foot. Same side view throughout.",
+        "frames": [
+          {
+            "frame": 72,
+            "hip": 326,
+            "sole": 583,
+            "sourceBox": [
+              128,
+              34,
+              505,
+              583
+            ],
+            "ratio": 0.26067,
+            "height": 143,
+            "eye": 138
+          },
+          {
+            "frame": 73,
+            "hip": 310,
+            "sole": 583,
+            "sourceBox": [
+              111,
+              34,
+              457,
+              583
+            ],
+            "ratio": 0.26292,
+            "height": 145,
+            "eye": 138
+          },
+          {
+            "frame": 74,
+            "hip": 324,
+            "sole": 581,
+            "sourceBox": [
+              140,
+              31,
+              521,
+              581
+            ],
+            "ratio": 0.26126,
+            "height": 144,
+            "eye": 138
+          },
+          {
+            "frame": 75,
+            "hip": 315,
+            "sole": 581,
+            "sourceBox": [
+              120,
+              33,
+              432,
+              581
+            ],
+            "ratio": 0.26351,
+            "height": 145,
+            "eye": 138
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "archer-parcel": {
+        "references": [
+          "docs/references/082/archer.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/archer-parcel.png",
+        "sha256": "1ba084be551da08edd1431fcc6d228a42d26c1ccd86cdd01fa484b7b5c5fc3e8",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nOnly the archer from the first two references. Edit the attached exact walk cycle of the same subject. Preserve the four distinct leg phases and facial expression. Change ONLY arms and hands to be holding a medium tan kraft paper parcel wrapped with a deep red ribbon in both hands at waist level throughout. Hands clearly support the bottom of the parcel. Third image is for leg poses only. Differentiate the two passing steps: one heel raised behind, opposite knee lifted in front. Same parcel in each frame.",
+        "frames": [
+          {
+            "frame": 88,
+            "hip": 320,
+            "sole": 579,
+            "sourceBox": [
+              129,
+              32,
+              496,
+              579
+            ],
+            "ratio": 0.26185,
+            "height": 143,
+            "eye": 136
+          },
+          {
+            "frame": 89,
+            "hip": 309,
+            "sole": 579,
+            "sourceBox": [
+              133,
+              32,
+              459,
+              579
+            ],
+            "ratio": 0.26411,
+            "height": 145,
+            "eye": 136
+          },
+          {
+            "frame": 90,
+            "hip": 321,
+            "sole": 578,
+            "sourceBox": [
+              129,
+              32,
+              510,
+              578
+            ],
+            "ratio": 0.26185,
+            "height": 143,
+            "eye": 136
+          },
+          {
+            "frame": 91,
+            "hip": 312,
+            "sole": 579,
+            "sourceBox": [
+              130,
+              32,
+              459,
+              579
+            ],
+            "ratio": 0.26411,
+            "height": 145,
+            "eye": 136
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "maid-walk": {
+        "references": [
+          "docs/references/082/maid.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/maid-walk.png",
+        "sha256": "0ec1ba6b89d76377f56d339cec14c4a1a501230dd6a7a4f0d6ff6acd6ab4d178",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nCreate a production-ready walking sprite sheet for the exact character shown in the attached reference image. Preserve the character's identity, facial features, hairstyle, clothing, accessories, anatomy, body proportions, color palette and pixel-art rendering style.\n\n Create four sequential frames of a seamless right-facing walking cycle in reading order:\n\n Frame 1: right foot forward contact, left foot behind.\n\n Frame 2: left leg passes underneath the body while the right leg supports the weight.\n\n Frame 3: left foot forward contact, right foot behind, with the opposite arm swing.\n\n Frame 4: right leg passes underneath the body while the left leg supports the weight.\n\n The four frames must represent distinct consecutive phases of locomotion, not repeated poses.\n\n Maintain a consistent torso, head size, anatomy, camera angle and character scale. Preserve a stable ground baseline and root anchor. Natural alternating arm motion appropriate to the character's equipment. Relaxed walking posture, looking forward.\n\n This is a WALK animation only. Do not depict inspecting merchandise, thinking, crouching, aiming, attacking, standing still or posing with a hand against the chin.\n\n Output a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells. One complete character per cell. Identical pixel density. Generous padding. Genuine transparent alpha background. No grid lines, labels, text, interface, scenery, shadows or cropped limbs.\nOnly the maid in the first reference. The second reference is Bran for leg movement and foot positions ONLY. Copy his distinct stride phases including tightly crossed feet during passing. Both hands always BELOW waist, swinging freely. Show alternating arms and different boots in front, with shoe treads on the near forward foot. Same side view throughout.",
+        "frames": [
+          {
+            "frame": 76,
+            "hip": 309,
+            "sole": 573,
+            "sourceBox": [
+              176,
+              21,
+              481,
+              573
+            ],
+            "ratio": 0.26316,
+            "height": 146,
+            "eye": 117
+          },
+          {
+            "frame": 77,
+            "hip": 316,
+            "sole": 573,
+            "sourceBox": [
+              201,
+              21,
+              428,
+              573
+            ],
+            "ratio": 0.26535,
+            "height": 147,
+            "eye": 117
+          },
+          {
+            "frame": 78,
+            "hip": 313,
+            "sole": 569,
+            "sourceBox": [
+              169,
+              21,
+              481,
+              569
+            ],
+            "ratio": 0.26549,
+            "height": 146,
+            "eye": 117
+          },
+          {
+            "frame": 79,
+            "hip": 316,
+            "sole": 573,
+            "sourceBox": [
+              201,
+              21,
+              413,
+              573
+            ],
+            "ratio": 0.26535,
+            "height": 147,
+            "eye": 117
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "maid-parcel": {
+        "references": [
+          "docs/references/082/maid.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/maid-parcel.png",
+        "sha256": "e63bff434f38c74c0d34053fade85d9f47b16e66d6aa2ff6f10540bf4394f747",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nOnly the maid from the first two references. Edit the attached exact walk cycle of the same subject. Preserve the four distinct leg phases and facial expression. Change ONLY arms and hands to be holding a medium tan kraft paper parcel wrapped with a deep red ribbon in both hands at waist level throughout. Hands clearly support the bottom of the parcel. Third image is for leg poses only. Differentiate the two passing steps: one heel raised behind, opposite knee lifted in front. Same parcel in each frame.",
+        "frames": [
+          {
+            "frame": 92,
+            "hip": 314,
+            "sole": 576,
+            "sourceBox": [
+              169,
+              19,
+              485,
+              576
+            ],
+            "ratio": 0.2603,
+            "height": 146,
+            "eye": 115
+          },
+          {
+            "frame": 93,
+            "hip": 317,
+            "sole": 576,
+            "sourceBox": [
+              188,
+              19,
+              450,
+              576
+            ],
+            "ratio": 0.26247,
+            "height": 147,
+            "eye": 115
+          },
+          {
+            "frame": 94,
+            "hip": 312,
+            "sole": 576,
+            "sourceBox": [
+              164,
+              19,
+              483,
+              576
+            ],
+            "ratio": 0.2603,
+            "height": 145,
+            "eye": 115
+          },
+          {
+            "frame": 95,
+            "hip": 316,
+            "sole": 576,
+            "sourceBox": [
+              194,
+              19,
+              456,
+              576
+            ],
+            "ratio": 0.26247,
+            "height": 147,
+            "eye": 115
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "wood-gather": {
+        "references": [
+          "docs/references/082/wood.png",
+          "docs/references/081/carry0.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/wood-gather.png",
+        "sha256": "ca7a3884ceac53ac96f89aaaf3cc7ee726f2c48e9e38ccd084da5c78e614fc84",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nFour consecutive poses picking up a load. Use only the first reference as the character and the SECOND as the exact load and grip reference. Third sheet is style only. No tools in hands. 1 lean forward, knees bending and arms reaching down. 2 deep squat both hands gripping the same bundle as in image two on the ground. 3 halfway up, knees bent, raising bundle. 4 standing upright cradling bundle as in reference 2. Soles fixed, same size head. Show no other items. Strictly transparent alpha.",
+        "frames": [
+          {
+            "frame": 96,
+            "hip": 227,
+            "sole": 567,
+            "sourceBox": [
+              105,
+              79,
+              584,
+              567
+            ],
+            "ratio": 0.257,
+            "height": 126
+          },
+          {
+            "frame": 97,
+            "hip": 258,
+            "sole": 564,
+            "sourceBox": [
+              82,
+              135,
+              512,
+              564
+            ],
+            "ratio": 0.257,
+            "height": 111
+          },
+          {
+            "frame": 98,
+            "hip": 263,
+            "sole": 561,
+            "sourceBox": [
+              143,
+              60,
+              531,
+              561
+            ],
+            "ratio": 0.257,
+            "height": 129
+          },
+          {
+            "frame": 99,
+            "hip": 275,
+            "sole": 561,
+            "sourceBox": [
+              166,
+              9,
+              492,
+              561
+            ],
+            "ratio": 0.257,
+            "height": 142
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "ore-gather": {
+        "references": [
+          "docs/references/082/ore.png",
+          "docs/references/081/carry1.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/ore-gather.png",
+        "sha256": "22cc461ffc2749dba8e1b1ea2e840d87027772cc6ca2f08e7f1d8cdf0c8c9131",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nFour consecutive poses picking up a load. Use only the first reference as the character and the SECOND as the exact load and grip reference. Third sheet is style only. No tools in hands. 1 lean forward, knees bending and arms reaching down. 2 deep squat both hands gripping the same bundle as in image two on the ground. 3 halfway up, knees bent, raising bundle. 4 standing upright cradling bundle as in reference 2. Soles fixed, same size head. Show no other items. Strictly transparent alpha.",
+        "frames": [
+          {
+            "frame": 100,
+            "hip": 249,
+            "sole": 559,
+            "sourceBox": [
+              132,
+              87,
+              535,
+              559
+            ],
+            "ratio": 0.267,
+            "height": 126
+          },
+          {
+            "frame": 101,
+            "hip": 248,
+            "sole": 559,
+            "sourceBox": [
+              105,
+              135,
+              441,
+              559
+            ],
+            "ratio": 0.267,
+            "height": 113
+          },
+          {
+            "frame": 102,
+            "hip": 264,
+            "sole": 564,
+            "sourceBox": [
+              172,
+              71,
+              499,
+              564
+            ],
+            "ratio": 0.267,
+            "height": 131
+          },
+          {
+            "frame": 103,
+            "hip": 285,
+            "sole": 564,
+            "sourceBox": [
+              183,
+              23,
+              450,
+              564
+            ],
+            "ratio": 0.267,
+            "height": 144
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "hunt-gather": {
+        "references": [
+          "docs/references/082/hunt.png",
+          "docs/references/081/carry2.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/hunt-gather.png",
+        "sha256": "03baae7b72ee905b49e51d866dec5d75d822ee8083331c65fece61c5c930e056",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nFour consecutive poses picking up a load. Use only the first reference as the character and the SECOND as the exact load and grip reference. Third sheet is style only. No tools in hands. 1 lean forward, knees bending and arms reaching down. 2 deep squat both hands gripping the same bundle as in image two on the ground. 3 halfway up, knees bent, raising bundle. 4 standing upright cradling bundle as in reference 2. Soles fixed, same size head. Show no other items. Strictly transparent alpha.",
+        "frames": [
+          {
+            "frame": 104,
+            "hip": 266,
+            "sole": 558,
+            "sourceBox": [
+              100,
+              42,
+              557,
+              558
+            ],
+            "ratio": 0.252,
+            "height": 130
+          },
+          {
+            "frame": 105,
+            "hip": 252,
+            "sole": 556,
+            "sourceBox": [
+              72,
+              116,
+              467,
+              556
+            ],
+            "ratio": 0.252,
+            "height": 111
+          },
+          {
+            "frame": 106,
+            "hip": 268,
+            "sole": 597,
+            "sourceBox": [
+              134,
+              70,
+              498,
+              597
+            ],
+            "ratio": 0.252,
+            "height": 134
+          },
+          {
+            "frame": 107,
+            "hip": 283,
+            "sole": 598,
+            "sourceBox": [
+              121,
+              25,
+              450,
+              598
+            ],
+            "ratio": 0.252,
+            "height": 145
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "hunt-sneak": {
+        "references": [
+          "docs/references/082/hunt.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/hunt-sneak.png",
+        "sha256": "5cd7e25cbab9dc4190435a1854298ce96921465d8bf68ed3fc448cb7db824cce",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nThe green hooded huntress in reference one only. Four sequential distinct phases of a low stealth walk, bending both knees, leaning cautiously forward, bow held low. Right foot forward, passing, left foot forward, other passing. Same head and body. Second reference is only for rendering style.",
+        "frames": [
+          {
+            "frame": 108,
+            "hip": 307,
+            "sole": 581,
+            "sourceBox": [
+              78,
+              65,
+              568,
+              581
+            ],
+            "ratio": 0.254,
+            "height": 131
+          },
+          {
+            "frame": 109,
+            "hip": 310,
+            "sole": 581,
+            "sourceBox": [
+              90,
+              77,
+              575,
+              581
+            ],
+            "ratio": 0.254,
+            "height": 128
+          },
+          {
+            "frame": 110,
+            "hip": 313,
+            "sole": 582,
+            "sourceBox": [
+              81,
+              78,
+              579,
+              582
+            ],
+            "ratio": 0.254,
+            "height": 129
+          },
+          {
+            "frame": 111,
+            "hip": 310,
+            "sole": 583,
+            "sourceBox": [
+              76,
+              80,
+              576,
+              583
+            ],
+            "ratio": 0.254,
+            "height": 128
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "deer-trot": {
+        "references": [
+          "docs/references/082/deer.png"
+        ],
+        "source": "docs/references/082/deer-trot.png",
+        "sha256": "bfd007a5b4b5802c902252d210e93d3a9e0355296d1a6e33d34b0b4af95d00ab",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nOnly the young spotted brown fawn from the reference. Four distinct consecutive trotting quadruped gait poses, legs alternating contact and passing, accurate anatomy with all four legs. Side profile. Do not add any props or characters.",
+        "frames": [
+          {
+            "frame": 112,
+            "hip": 315,
+            "sole": 540,
+            "sourceBox": [
+              90,
+              48,
+              533,
+              540
+            ],
+            "ratio": 0.29,
+            "height": 143
+          },
+          {
+            "frame": 113,
+            "hip": 313,
+            "sole": 535,
+            "sourceBox": [
+              128,
+              47,
+              527,
+              535
+            ],
+            "ratio": 0.29,
+            "height": 142
+          },
+          {
+            "frame": 114,
+            "hip": 313,
+            "sole": 529,
+            "sourceBox": [
+              74,
+              46,
+              545,
+              529
+            ],
+            "ratio": 0.29,
+            "height": 141
+          },
+          {
+            "frame": 115,
+            "hip": 310,
+            "sole": 532,
+            "sourceBox": [
+              130,
+              48,
+              528,
+              532
+            ],
+            "ratio": 0.29,
+            "height": 141
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "bran-hammer": {
+        "references": [
+          "docs/references/082/bran.png",
+          "docs/references/082/hammer-ref.png"
+        ],
+        "source": "docs/references/082/bran-hammer.png",
+        "sha256": "ddae004f26b11d09f123181d364bd50cd5b7af3d007bb3e0efee81c69f85fbec",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nMatch the second reference precisely in character, tool, clothing and stance. Four keyframes of a two-handed blacksmith strike. In the first pose he has his hammer up over his head. In the second pose the hammer is coming down rapidly. In the THIRD pose the flat bottom face of the steel hammer head strikes an imaginary anvil at his BELT HEIGHT, directly ahead of him. Handle perfectly horizontal extending to the right at chest height, head vertical, arms extended, leaning slightly forward. Fourth pose is a slight bounce up after the hit. No anvil drawn. No sparks, no props except the same short-handled hammer. Precisely matching foot placement and scale.",
+        "frames": [
+          {
+            "frame": 42,
+            "hip": 330,
+            "sole": 586,
+            "sourceBox": [
+              165,
+              68,
+              461,
+              586
+            ],
+            "ratio": 0.248,
+            "height": 129
+          },
+          {
+            "frame": 43,
+            "hip": 254,
+            "sole": 586,
+            "sourceBox": [
+              120,
+              130,
+              462,
+              586
+            ],
+            "ratio": 0.248,
+            "height": 113
+          },
+          {
+            "frame": 44,
+            "hip": 275,
+            "sole": 551,
+            "sourceBox": [
+              145,
+              100,
+              537,
+              551
+            ],
+            "ratio": 0.248,
+            "height": 112
+          },
+          {
+            "frame": 45,
+            "hip": 259,
+            "sole": 551,
+            "sourceBox": [
+              122,
+              80,
+              481,
+              551
+            ],
+            "ratio": 0.248,
+            "height": 117
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "bran-place": {
+        "references": [
+          "docs/references/082/bran.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/bran-place.png",
+        "sha256": "2db731dd26feea9f2ae03020ec270ff70677fb708fd8cb7dfb6ab99d9f752ea6",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nThe original Bran character, feet apart stationary. He is placing an invisible object onto an invisible shelf. EMPTY HANDS. No tools. Show four sequential stages. First holds both empty palms up in front at waist height. Then raises both cupped hands to chest height. Then reaches both hands up near eye level forward to the right. Then stretches high, both gloved hands raised forward and above his own head, fully extended arms. Face looking at his hands. Feet planted throughout. Use first reference as exact identity, second only as style.",
+        "frames": [
+          {
+            "frame": 117,
+            "hip": 310,
+            "sole": 597,
+            "sourceBox": [
+              180,
+              22,
+              474,
+              597
+            ],
+            "ratio": 0.208,
+            "height": 120
+          },
+          {
+            "frame": 118,
+            "hip": 310,
+            "sole": 597,
+            "sourceBox": [
+              180,
+              22,
+              472,
+              597
+            ],
+            "ratio": 0.208,
+            "height": 120
+          },
+          {
+            "frame": 119,
+            "hip": 310,
+            "sole": 597,
+            "sourceBox": [
+              180,
+              22,
+              517,
+              597
+            ],
+            "ratio": 0.208,
+            "height": 120
+          },
+          {
+            "frame": 120,
+            "hip": 310,
+            "sole": 597,
+            "sourceBox": [
+              171,
+              22,
+              516,
+              597
+            ],
+            "ratio": 0.208,
+            "height": 120
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "merchant-purchase": {
+        "references": [
+          "docs/references/082/merchant.png",
+          "docs/references/082/merchant-parcel.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/merchant-purchase.png",
+        "sha256": "4d828df72624e298f9b98c81879fa48bb8a2a78b7db09eb49a566176996a869e",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nStanding still buying an item. Exact character of reference 1 ONLY. The second reference shows the package. Third is rendering style only. Keep both feet planted the whole time. Four stages: 1. reach out with a small gold coin. 2. hands open ready to receive. 3. taking the same red ribbon gift box in both hands with arms extended. 4. pull the box back up close to the chest. No walking, no furniture, no other character. Keep the hero the exact same size.",
+        "frames": [
+          {
+            "frame": 121,
+            "hip": 320,
+            "sole": 565,
+            "sourceBox": [
+              138,
+              24,
+              548,
+              565
+            ],
+            "ratio": 0.2645,
+            "height": 144,
+            "eye": 134
+          },
+          {
+            "frame": 122,
+            "hip": 298,
+            "sole": 565,
+            "sourceBox": [
+              121,
+              24,
+              533,
+              565
+            ],
+            "ratio": 0.26682,
+            "height": 145,
+            "eye": 134
+          },
+          {
+            "frame": 123,
+            "hip": 321,
+            "sole": 565,
+            "sourceBox": [
+              138,
+              24,
+              560,
+              565
+            ],
+            "ratio": 0.2645,
+            "height": 144,
+            "eye": 134
+          },
+          {
+            "frame": 124,
+            "hip": 304,
+            "sole": 565,
+            "sourceBox": [
+              122,
+              24,
+              455,
+              565
+            ],
+            "ratio": 0.26682,
+            "height": 144,
+            "eye": 134
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "knight-purchase": {
+        "references": [
+          "docs/references/082/knight.png",
+          "docs/references/082/knight-parcel.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/knight-purchase.png",
+        "sha256": "4b98305ef5853da6abee2ab621e3aee18a5e1d0e26b24561ba17790d0a5da7c6",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nStanding still buying an item. Exact character of reference 1 ONLY. The second reference shows the package. Third is rendering style only. Keep both feet planted the whole time. Four stages: 1. reach out with a small gold coin. 2. hands open ready to receive. 3. taking the same red ribbon gift box in both hands with arms extended. 4. pull the box back up close to the chest. No walking, no furniture, no other character. Keep the hero the exact same size.",
+        "frames": [
+          {
+            "frame": 125,
+            "hip": 308,
+            "sole": 579,
+            "sourceBox": [
+              114,
+              24,
+              507,
+              579
+            ],
+            "ratio": 0.25926,
+            "height": 144,
+            "eye": 120
+          },
+          {
+            "frame": 126,
+            "hip": 308,
+            "sole": 579,
+            "sourceBox": [
+              113,
+              24,
+              513,
+              579
+            ],
+            "ratio": 0.26144,
+            "height": 145,
+            "eye": 120
+          },
+          {
+            "frame": 127,
+            "hip": 308,
+            "sole": 579,
+            "sourceBox": [
+              113,
+              24,
+              544,
+              579
+            ],
+            "ratio": 0.25926,
+            "height": 144,
+            "eye": 120
+          },
+          {
+            "frame": 128,
+            "hip": 308,
+            "sole": 579,
+            "sourceBox": [
+              113,
+              24,
+              445,
+              579
+            ],
+            "ratio": 0.26144,
+            "height": 145,
+            "eye": 120
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "archer-purchase": {
+        "references": [
+          "docs/references/082/archer.png",
+          "docs/references/082/archer-parcel.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/archer-purchase.png",
+        "sha256": "776525a93fa4b7ff49ec045b6a4a3c4bb3a1ea6951a1c2d9c970b892b223214c",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nStanding still buying an item. Exact character of reference 1 ONLY. The second reference shows the package. Third is rendering style only. Keep both feet planted the whole time. Four stages: 1. reach out with a small gold coin. 2. hands open ready to receive. 3. taking the same red ribbon gift box in both hands with arms extended. 4. pull the box back up close to the chest. No walking, no furniture, no other character. Keep the hero the exact same size.",
+        "frames": [
+          {
+            "frame": 129,
+            "hip": 310,
+            "sole": 567,
+            "sourceBox": [
+              141,
+              29,
+              501,
+              567
+            ],
+            "ratio": 0.26667,
+            "height": 144,
+            "eye": 132
+          },
+          {
+            "frame": 130,
+            "hip": 310,
+            "sole": 567,
+            "sourceBox": [
+              141,
+              29,
+              490,
+              567
+            ],
+            "ratio": 0.26897,
+            "height": 146,
+            "eye": 132
+          },
+          {
+            "frame": 131,
+            "hip": 310,
+            "sole": 567,
+            "sourceBox": [
+              141,
+              30,
+              496,
+              567
+            ],
+            "ratio": 0.26667,
+            "height": 144,
+            "eye": 132
+          },
+          {
+            "frame": 132,
+            "hip": 310,
+            "sole": 567,
+            "sourceBox": [
+              141,
+              30,
+              451,
+              567
+            ],
+            "ratio": 0.26897,
+            "height": 145,
+            "eye": 132
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "maid-purchase": {
+        "references": [
+          "docs/references/082/maid.png",
+          "docs/references/082/maid-parcel.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/maid-purchase.png",
+        "sha256": "b896a3e4d84a6faf5da4ba5544338f50054f8b6554a2b07e4d08087db5ef4870",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nStanding still buying an item. Exact character of reference 1 ONLY. The second reference shows the package. Third is rendering style only. Keep both feet planted the whole time. Four stages: 1. reach out with a small gold coin. 2. hands open ready to receive. 3. taking the same red ribbon gift box in both hands with arms extended. 4. pull the box back up close to the chest. No walking, no furniture, no other character. Keep the hero the exact same size.",
+        "frames": [
+          {
+            "frame": 133,
+            "hip": 308,
+            "sole": 576,
+            "sourceBox": [
+              175,
+              32,
+              510,
+              576
+            ],
+            "ratio": 0.26549,
+            "height": 145,
+            "eye": 125
+          },
+          {
+            "frame": 134,
+            "hip": 308,
+            "sole": 576,
+            "sourceBox": [
+              175,
+              32,
+              487,
+              576
+            ],
+            "ratio": 0.2677,
+            "height": 146,
+            "eye": 125
+          },
+          {
+            "frame": 135,
+            "hip": 308,
+            "sole": 577,
+            "sourceBox": [
+              175,
+              32,
+              504,
+              577
+            ],
+            "ratio": 0.26549,
+            "height": 145,
+            "eye": 125
+          },
+          {
+            "frame": 136,
+            "hip": 308,
+            "sole": 577,
+            "sourceBox": [
+              175,
+              32,
+              434,
+              577
+            ],
+            "ratio": 0.2677,
+            "height": 147,
+            "eye": 125
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "merchant-idle": {
+        "references": [
+          "docs/references/082/merchant.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/merchant-idle.png",
+        "sha256": "4b7dbf25c1cc60cf98535b4bde21fe9fcf3822f37503eda4e047a55b6a0e51c6",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nA subtle relaxed IDLE blink cycle, standing completely STILL, both feet planted, no steps. Only draw the subject from the FIRST reference, preserve the exact pose, all equipment, clothing, hands, props and hairstyle. The second reference gives style only. First frame, calm eyes fully open. Second frame, eyelids half closed and a subtle exhale with shoulders lowering just a little. Third frame both eyes fully shut in a blink. Fourth eyes open again with a slight smile and shoulders settling. Exactly the same face size, body, props, position, feet and proportions, four almost identical poses except the specified changes. Absolutely no new props.",
+        "frames": [
+          {
+            "frame": 138,
+            "hip": 315,
+            "sole": 564,
+            "sourceBox": [
+              165,
+              17,
+              508,
+              564
+            ],
+            "ratio": 0.266,
+            "height": 146
+          },
+          {
+            "frame": 139,
+            "hip": 315,
+            "sole": 564,
+            "sourceBox": [
+              152,
+              24,
+              490,
+              564
+            ],
+            "ratio": 0.266,
+            "height": 144
+          },
+          {
+            "frame": 140,
+            "hip": 315,
+            "sole": 564,
+            "sourceBox": [
+              161,
+              24,
+              500,
+              564
+            ],
+            "ratio": 0.266,
+            "height": 144
+          },
+          {
+            "frame": 141,
+            "hip": 315,
+            "sole": 565,
+            "sourceBox": [
+              160,
+              20,
+              502,
+              565
+            ],
+            "ratio": 0.266,
+            "height": 145
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "knight-idle": {
+        "references": [
+          "docs/references/082/knight.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/knight-idle.png",
+        "sha256": "d1d3fcb81857831d3df03f95f92525042b1055ae67207342f10faf455b13ae0e",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nA subtle relaxed IDLE blink cycle, standing completely STILL, both feet planted, no steps. Only draw the subject from the FIRST reference, preserve the exact pose, all equipment, clothing, hands, props and hairstyle. The second reference gives style only. First frame, calm eyes fully open. Second frame, eyelids half closed and a subtle exhale with shoulders lowering just a little. Third frame both eyes fully shut in a blink. Fourth eyes open again with a slight smile and shoulders settling. Exactly the same face size, body, props, position, feet and proportions, four almost identical poses except the specified changes. Absolutely no new props.",
+        "frames": [
+          {
+            "frame": 142,
+            "hip": 320,
+            "sole": 560,
+            "sourceBox": [
+              161,
+              19,
+              479,
+              560
+            ],
+            "ratio": 0.266,
+            "height": 144
+          },
+          {
+            "frame": 143,
+            "hip": 320,
+            "sole": 560,
+            "sourceBox": [
+              114,
+              23,
+              433,
+              560
+            ],
+            "ratio": 0.266,
+            "height": 143
+          },
+          {
+            "frame": 144,
+            "hip": 320,
+            "sole": 562,
+            "sourceBox": [
+              162,
+              27,
+              482,
+              562
+            ],
+            "ratio": 0.266,
+            "height": 143
+          },
+          {
+            "frame": 145,
+            "hip": 320,
+            "sole": 562,
+            "sourceBox": [
+              114,
+              24,
+              436,
+              562
+            ],
+            "ratio": 0.266,
+            "height": 144
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "archer-idle": {
+        "references": [
+          "docs/references/082/archer.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/archer-idle.png",
+        "sha256": "7f76989944401f7c30847431969a0a1e2de81b6716fd3b42d7daef3d2c7b0ccb",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nA subtle relaxed IDLE blink cycle, standing completely STILL, both feet planted, no steps. Only draw the subject from the FIRST reference, preserve the exact pose, all equipment, clothing, hands, props and hairstyle. The second reference gives style only. First frame, calm eyes fully open. Second frame, eyelids half closed and a subtle exhale with shoulders lowering just a little. Third frame both eyes fully shut in a blink. Fourth eyes open again with a slight smile and shoulders settling. Exactly the same face size, body, props, position, feet and proportions, four almost identical poses except the specified changes. Absolutely no new props.",
+        "frames": [
+          {
+            "frame": 146,
+            "hip": 306,
+            "sole": 569,
+            "sourceBox": [
+              142,
+              23,
+              455,
+              569
+            ],
+            "ratio": 0.266,
+            "height": 145
+          },
+          {
+            "frame": 147,
+            "hip": 306,
+            "sole": 569,
+            "sourceBox": [
+              143,
+              29,
+              456,
+              569
+            ],
+            "ratio": 0.266,
+            "height": 144
+          },
+          {
+            "frame": 148,
+            "hip": 306,
+            "sole": 569,
+            "sourceBox": [
+              143,
+              30,
+              456,
+              569
+            ],
+            "ratio": 0.266,
+            "height": 143
+          },
+          {
+            "frame": 149,
+            "hip": 306,
+            "sole": 569,
+            "sourceBox": [
+              142,
+              24,
+              455,
+              569
+            ],
+            "ratio": 0.266,
+            "height": 145
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "maid-idle": {
+        "references": [
+          "docs/references/082/maid.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/maid-idle.png",
+        "sha256": "062205db8893e0b3e9341b2963a41b6fcd706d4d1349490086e3c55f664e0f91",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nA subtle relaxed IDLE blink cycle, standing completely STILL, both feet planted, no steps. Only draw the subject from the FIRST reference, preserve the exact pose, all equipment, clothing, hands, props and hairstyle. The second reference gives style only. First frame, calm eyes fully open. Second frame, eyelids half closed and a subtle exhale with shoulders lowering just a little. Third frame both eyes fully shut in a blink. Fourth eyes open again with a slight smile and shoulders settling. Exactly the same face size, body, props, position, feet and proportions, four almost identical poses except the specified changes. Absolutely no new props.",
+        "frames": [
+          {
+            "frame": 150,
+            "hip": 314,
+            "sole": 539,
+            "sourceBox": [
+              191,
+              17,
+              437,
+              539
+            ],
+            "ratio": 0.282,
+            "height": 148
+          },
+          {
+            "frame": 151,
+            "hip": 314,
+            "sole": 539,
+            "sourceBox": [
+              192,
+              23,
+              437,
+              539
+            ],
+            "ratio": 0.282,
+            "height": 146
+          },
+          {
+            "frame": 152,
+            "hip": 314,
+            "sole": 539,
+            "sourceBox": [
+              191,
+              25,
+              438,
+              539
+            ],
+            "ratio": 0.282,
+            "height": 145
+          },
+          {
+            "frame": 153,
+            "hip": 314,
+            "sole": 539,
+            "sourceBox": [
+              191,
+              19,
+              437,
+              539
+            ],
+            "ratio": 0.282,
+            "height": 147
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "bran-idle": {
+        "references": [
+          "docs/references/082/bran.png",
+          "Owner reference: Пиксельный кузнец_ цикл ходьбы.png"
+        ],
+        "source": "docs/references/082/bran-idle.png",
+        "sha256": "3d75b50ad30a1f861d5f5af3c9622f828a800085a6aa58c08ed7ca0e6b797f4a",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nA subtle relaxed IDLE blink cycle, standing completely STILL, both feet planted, no steps. Only draw the subject from the FIRST reference, preserve the exact pose, all equipment, clothing, hands, props and hairstyle. The second reference gives style only. First frame, calm eyes fully open. Second frame, eyelids half closed and a subtle exhale with shoulders lowering just a little. Third frame both eyes fully shut in a blink. Fourth eyes open again with a slight smile and shoulders settling. Exactly the same face size, body, props, position, feet and proportions, four almost identical poses except the specified changes. Absolutely no new props.",
+        "frames": [
+          {
+            "frame": 154,
+            "hip": 312,
+            "sole": 600,
+            "sourceBox": [
+              169,
+              19,
+              484,
+              600
+            ],
+            "ratio": 0.209,
+            "height": 121
+          },
+          {
+            "frame": 155,
+            "hip": 312,
+            "sole": 600,
+            "sourceBox": [
+              170,
+              23,
+              479,
+              600
+            ],
+            "ratio": 0.209,
+            "height": 121
+          },
+          {
+            "frame": 156,
+            "hip": 312,
+            "sole": 600,
+            "sourceBox": [
+              170,
+              24,
+              479,
+              600
+            ],
+            "ratio": 0.209,
+            "height": 120
+          },
+          {
+            "frame": 157,
+            "hip": 312,
+            "sole": 600,
+            "sourceBox": [
+              168,
+              19,
+              484,
+              600
+            ],
+            "ratio": 0.209,
+            "height": 121
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "wood-idle": {
+        "references": [
+          "docs/references/082/wood.png",
+          "docs/references/082/bran.png"
+        ],
+        "source": "docs/references/082/wood-idle.png",
+        "sha256": "a29bff91baf5e6a684f7dcfa47e58b25580ef7101b85076b0689095ccb015038",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nA subtle relaxed IDLE blink cycle, standing completely STILL, both feet planted, no steps. Only draw the subject from the FIRST reference, preserve the exact pose, all equipment, clothing, hands, props and hairstyle. The second reference gives style only. First frame, calm eyes fully open. Second frame, eyelids half closed and a subtle exhale with shoulders lowering just a little. Third frame both eyes fully shut in a blink. Fourth eyes open again with a slight smile and shoulders settling. Exactly the same face size, body, props, position, feet and proportions, four almost identical poses except the specified changes. Absolutely no new props.",
+        "frames": [
+          {
+            "frame": 158,
+            "hip": 320,
+            "sole": 555,
+            "sourceBox": [
+              139,
+              18,
+              521,
+              555
+            ],
+            "ratio": 0.265,
+            "height": 143
+          },
+          {
+            "frame": 159,
+            "hip": 320,
+            "sole": 555,
+            "sourceBox": [
+              138,
+              25,
+              516,
+              555
+            ],
+            "ratio": 0.265,
+            "height": 141
+          },
+          {
+            "frame": 160,
+            "hip": 320,
+            "sole": 555,
+            "sourceBox": [
+              139,
+              26,
+              516,
+              555
+            ],
+            "ratio": 0.265,
+            "height": 141
+          },
+          {
+            "frame": 161,
+            "hip": 320,
+            "sole": 555,
+            "sourceBox": [
+              139,
+              21,
+              521,
+              555
+            ],
+            "ratio": 0.265,
+            "height": 142
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "ore-idle": {
+        "references": [
+          "docs/references/082/ore.png",
+          "docs/references/082/bran.png"
+        ],
+        "source": "docs/references/082/ore-idle.png",
+        "sha256": "5e9d07267dc4d07e75542559f5955cff92ebdbfa399952ae1a4c9a3f8fca0e25",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nA subtle relaxed IDLE blink cycle, standing completely STILL, both feet planted, no steps. Only draw the subject from the FIRST reference, preserve the exact pose, all equipment, clothing, hands, props and hairstyle. The second reference gives style only. First frame, calm eyes fully open. Second frame, eyelids half closed and a subtle exhale with shoulders lowering just a little. Third frame both eyes fully shut in a blink. Fourth eyes open again with a slight smile and shoulders settling. Exactly the same face size, body, props, position, feet and proportions, four almost identical poses except the specified changes. Absolutely no new props.",
+        "frames": [
+          {
+            "frame": 162,
+            "hip": 320,
+            "sole": 556,
+            "sourceBox": [
+              113,
+              21,
+              529,
+              556
+            ],
+            "ratio": 0.268,
+            "height": 144
+          },
+          {
+            "frame": 163,
+            "hip": 320,
+            "sole": 555,
+            "sourceBox": [
+              113,
+              22,
+              529,
+              555
+            ],
+            "ratio": 0.268,
+            "height": 144
+          },
+          {
+            "frame": 164,
+            "hip": 320,
+            "sole": 555,
+            "sourceBox": [
+              113,
+              22,
+              529,
+              555
+            ],
+            "ratio": 0.268,
+            "height": 144
+          },
+          {
+            "frame": 165,
+            "hip": 320,
+            "sole": 555,
+            "sourceBox": [
+              112,
+              21,
+              529,
+              555
+            ],
+            "ratio": 0.268,
+            "height": 144
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      },
+      "hunt-idle": {
+        "references": [
+          "docs/references/082/hunt.png",
+          "docs/references/082/bran.png"
+        ],
+        "source": "docs/references/082/hunt-idle.png",
+        "sha256": "2b945fc6677bac6ec13cfcab25ea76c804792e3084b7507f758e6942a5c3cd39",
+        "prompt": "Create a production game asset for ECHOS, a cozy medieval fantasy pixel-art RPG. Match the approved ECHOS blacksmith workshop and original Bran character references in artistic direction, pixel density, crisp pixel edges, warm detailed shading, materials, lighting and character proportions. Preserve the established visual identity. Side-view 2D game camera. Create an actual game asset, not a concept illustration or mockup.\nOutput a square PNG sprite sheet arranged in an exact 2x2 grid with four equally sized cells in reading order. One complete right-facing character per cell with the exact identity, hairstyle, facial features, outfit, proportions and palette of the attached subject. Same scale, generous margins and stable soles. Real transparent background, no ground, no shadows, text, interface, grid, scenery or cropped limbs.\nA subtle relaxed IDLE blink cycle, standing completely STILL, both feet planted, no steps. Only draw the subject from the FIRST reference, preserve the exact pose, all equipment, clothing, hands, props and hairstyle. The second reference gives style only. First frame, calm eyes fully open. Second frame, eyelids half closed and a subtle exhale with shoulders lowering just a little. Third frame both eyes fully shut in a blink. Fourth eyes open again with a slight smile and shoulders settling. Exactly the same face size, body, props, position, feet and proportions, four almost identical poses except the specified changes. Absolutely no new props.",
+        "frames": [
+          {
+            "frame": 60,
+            "hip": 320,
+            "sole": 546,
+            "sourceBox": [
+              135,
+              22,
+              493,
+              546
+            ],
+            "ratio": 0.275,
+            "height": 144
+          },
+          {
+            "frame": 61,
+            "hip": 320,
+            "sole": 546,
+            "sourceBox": [
+              135,
+              26,
+              493,
+              546
+            ],
+            "ratio": 0.275,
+            "height": 143
+          },
+          {
+            "frame": 62,
+            "hip": 320,
+            "sole": 546,
+            "sourceBox": [
+              136,
+              29,
+              494,
+              546
+            ],
+            "ratio": 0.275,
+            "height": 142
+          },
+          {
+            "frame": 63,
+            "hip": 320,
+            "sole": 546,
+            "sourceBox": [
+              136,
+              25,
+              493,
+              546
+            ],
+            "ratio": 0.275,
+            "height": 144
+          }
+        ],
+        "checks": "RGBA, isolated subject, four cells, hip/sole registered, no clipping"
+      }
+    }
+  },
+  "textures": [
+    {
+      "file": "0.webp",
+      "sha256": "c6990704ddeb3fb720ed49eee22981454c240cea67fd50ba1c8461f6e96041c7",
+      "size": [
+        109,
+        144
+      ],
+      "alpha": true
+    },
+    {
+      "file": "1.webp",
+      "sha256": "0ecfe092240df3b702e971a4ec939d761b06e4280d4d3e6c06d33093765f7a8f",
+      "size": [
+        115,
+        144
+      ],
+      "alpha": true
+    },
+    {
+      "file": "2.webp",
+      "sha256": "25c8b45d602f3ffdbf93017d17e790560384574a03dc0e68e591995db9c888c8",
+      "size": [
+        100,
+        144
+      ],
+      "alpha": true
+    },
+    {
+      "file": "22.webp",
+      "sha256": "500536b92755af4f51900ee0975f41e086fb78fe09943fa699ba2f57c6f4bef6",
+      "size": [
+        186,
+        140
+      ],
+      "alpha": true
+    },
+    {
+      "file": "24.webp",
+      "sha256": "10ed2818621bbbc99bd7431838de53796e2f368fd1bf6fe0b53ec6a756743500",
+      "size": [
+        166,
+        144
+      ],
+      "alpha": true
+    },
+    {
+      "file": "26.webp",
+      "sha256": "e304be2b2db40c34f1d5132acc3ad7ff0dbd115b24c6ea5d6756d2fa84cd1891",
+      "size": [
+        85,
+        144
+      ],
+      "alpha": true
+    },
+    {
+      "file": "27.webp",
+      "sha256": "71743d748a146dd5aa426d7c6cf39e49350f1d4f1376c8cd96c221f0bf6c8d33",
+      "size": [
+        147,
+        144
+      ],
+      "alpha": true
+    },
+    {
+      "file": "28.webp",
+      "sha256": "50eaf73c45dca9cad0f3574d46fab953909c82d87c2ca99e546f12e66223b93d",
+      "size": [
+        177,
+        144
+      ],
+      "alpha": true
+    },
+    {
+      "file": "entry.webp",
+      "sha256": "5fd5e63c2713a17ef7aa84cb9eb7d13cb37deba712fd784ed61ffab835801010",
+      "size": [
+        832,
+        466
+      ],
+      "alpha": false
+    },
+    {
+      "file": "forge-atlas.webp",
+      "sha256": "af52a1e89655a08d291f2d17752468025b728200775f7cd450cfd3661bf50aa4",
+      "size": [
+        960,
+        1152
+      ],
+      "alpha": true
+    },
+    {
+      "file": "forge-room.webp",
+      "sha256": "b8aa3e8f8bd2993630adf34e4a586195896f628e066678ce588d3acf48f4847a",
+      "size": [
+        1280,
+        720
+      ],
+      "alpha": false
+    },
+    {
+      "file": "gate.webp",
+      "sha256": "7e2e615ed0ce4c7f45275ecafee2052b4c2554cedf8b890c48f57938cdf989cd",
+      "size": [
+        960,
+        540
+      ],
+      "alpha": false
+    },
+    {
+      "file": "leather.webp",
+      "sha256": "b27f6dd23daa08e61cc6f9aab6ac1d3f80c71b0d092c5c5638d1f77800423c92",
+      "size": [
+        832,
+        466
+      ],
+      "alpha": false
+    },
+    {
+      "file": "motion.webp",
+      "sha256": "3578c96b981161bf3931408a2803876c374f1d966bcb2ef04e4176afd94a81fc",
+      "size": [
+        1536,
+        4032
+      ],
+      "alpha": true
+    },
+    {
+      "file": "nav-bag.webp",
+      "sha256": "c57a63c9e8adf9b924b49cd5f1f200f0aeed49ef8caba490881fc4bd0d204e4c",
+      "size": [
+        65,
+        64
+      ],
+      "alpha": true
+    },
+    {
+      "file": "nav-forge.webp",
+      "sha256": "2399f304c57bbe0d21b590d5cf1b22cac140c23c75691a3687cb834222defea8",
+      "size": [
+        61,
+        64
+      ],
+      "alpha": true
+    },
+    {
+      "file": "nav-shop.webp",
+      "sha256": "9bac2b5bc89b0c565e211a68afde0c5020c136bc3084650fa275c665e393fe2a",
+      "size": [
+        68,
+        57
+      ],
+      "alpha": true
+    },
+    {
+      "file": "nav-trips.webp",
+      "sha256": "2d02485a59a1f08c6414a801623d90089dd4ba7f7f31b431956fecd094353632",
+      "size": [
+        64,
+        64
+      ],
+      "alpha": true
+    },
+    {
+      "file": "nav-workers.webp",
+      "sha256": "354f8b49676132079ce7b4246e366a32606b0a2e0b769ae277a5dc54dd3c9af0",
+      "size": [
+        68,
+        40
+      ],
+      "alpha": true
+    },
+    {
+      "file": "ore.webp",
+      "sha256": "3a64d19dbef92b486902f33d7d7a497b15351a66d6d2a22ce841e2e095ce93d7",
+      "size": [
+        832,
+        466
+      ],
+      "alpha": false
+    },
+    {
+      "file": "road.webp",
+      "sha256": "53667a6a8c860d1051504ee90c6fa2eaea34bb12f0029d28c8501974664f314e",
+      "size": [
+        832,
+        466
+      ],
+      "alpha": false
+    },
+    {
+      "file": "step.webp",
+      "sha256": "6b6f76132723f9424024963b92d033e1abae4b9e3985a8dd9a3e8554287c9485",
+      "size": [
+        169,
+        85
+      ],
+      "alpha": false
+    },
+    {
+      "file": "wood.webp",
+      "sha256": "b6a05d537e4d0b66a94a6e69c793213a2a02d7b80a54d0051c4b8b66059acb68",
+      "size": [
+        960,
+        540
+      ],
+      "alpha": false
+    },
+    {
+      "file": "world.webp",
+      "sha256": "2142a8216e09e5fa78ba11108255f77c423fe15edac6d3ed00e429654e9cda6b",
+      "size": [
+        1536,
+        1152
+      ],
+      "alpha": true
+    }
+  ],
+  "derived": {
+    "step.webp": "forge-room (85,420)..(254,505)",
+    "navigation": "forge-atlas 29, world 20/1/27, motion 24",
+    "arrow": "motion 21 crop (99,76)..(156,86) to 116",
+    "graze": "world 18 to motion 137"
+  }
 }

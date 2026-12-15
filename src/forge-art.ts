@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import { atlasKey } from "./clips";
 import Phaser from "phaser";
 import { type State, type Kind } from "./rules";
 import {
@@ -31,6 +32,7 @@ export function forgeItemIcon(kind: Kind, fallback: string) {
 export class ForgeArt {
   private all: Phaser.GameObjects.Image[] = [];
   private room: Phaser.GameObjects.Image;
+  private step: Phaser.GameObjects.Image;
   private smith: Phaser.GameObjects.Image;
   private fire: Phaser.GameObjects.Image;
   private anvil: Phaser.GameObjects.Image;
@@ -38,14 +40,18 @@ export class ForgeArt {
   private metal: Phaser.GameObjects.Image;
   private shelf: Phaser.GameObjects.Image[];
   private customers: Phaser.GameObjects.Image[];
-  private purchases: Phaser.GameObjects.Image[];
   constructor(private scene: Phaser.Scene) {
     this.room = scene.add
       .image(0, 0, ROOM)
       .setOrigin(0)
       .setDisplaySize(640, 360)
       .setDepth(0);
-    this.all.push(this.room);
+    this.step = scene.add
+      .image(171, 231, "forge-step")
+      .setOrigin(0)
+      .setDisplaySize(65, 34)
+      .setDepth(0.5);
+    this.all.push(this.room, this.step);
     this.fire = this.sprite(17, 1);
     this.shelf = Array.from({ length: 6 }, () => this.sprite(21, 2, true));
     this.smith = this.sprite(0, 4);
@@ -53,12 +59,12 @@ export class ForgeArt {
     this.metal = this.sprite(24, 6, true);
     this.carried = this.sprite(24, 6, true);
     this.customers = Array.from({ length: 3 }, () => this.sprite(25, 9));
-    this.purchases = Array.from({ length: 3 }, () => this.sprite(21, 10, true));
     this.hide();
   }
   static preload(scene: Phaser.Scene) {
     if (!readyFiles) return;
     scene.load.image(ROOM, roomUrl);
+    scene.load.image("forge-step", files["./art/step.webp"]);
     scene.load.spritesheet(ATLAS, atlasUrl, {
       frameWidth: CELL,
       frameHeight: CELL,
@@ -87,8 +93,8 @@ export class ForgeArt {
     flip = false,
     alpha = 1,
   ) {
-    o.setFrame(frame)
-      .setPosition(Math.round(x), Math.round(y))
+    if (Number(o.frame.name) !== frame) o.setFrame(frame);
+    o.setPosition(Math.round(x), Math.round(y))
       .setScale(scale)
       .setFlipX(flip)
       .setAlpha(alpha)
@@ -100,6 +106,7 @@ export class ForgeArt {
   draw(s: State, g: Phaser.GameObjects.Graphics) {
     this.hide();
     this.room.setVisible(true);
+    this.step.setVisible(true);
     g.clear();
     g.setDepth(11);
     const t = s.time,
@@ -124,10 +131,18 @@ export class ForgeArt {
           0.48,
         );
     });
+    const tex = atlasKey("bran", p.frame);
+    if (this.smith.texture.key !== tex)
+      this.smith
+        .setTexture(tex, p.frame)
+        .setOrigin(0.5, tex === ATLAS ? FOOT : 184 / 192);
     this.pose(this.smith, p.frame, p.x, p.y, 1, p.flip);
-    if (p.behindAnvil) this.pose(this.anvil, 29, 265, 280);
+    if (p.behindAnvil || p.y < 275) this.pose(this.anvil, 29, 265, 280);
     if (p.carried) {
       const h = heldItem(s);
+      this.carried.setDepth(
+        s.phase === "stock" && p.behindAnvil && h.y > 199 ? 4.5 : 6,
+      );
       this.pose(this.carried, ITEM_FRAME[p.carried], h.x, h.y, h.scale);
     }
     if (s.phase === "forge") {
@@ -153,34 +168,18 @@ export class ForgeArt {
       .filter((v) => v.alpha > 0)
       .sort((a, b) => a.y - b.y);
     customers.forEach((v, i) => {
-      const actor = this.customers[i];
+      const actor = this.customers[i].setName("visitor-" + v.c.id);
       const depth = 7 + v.y / 100;
+      if (actor.texture.key !== "motion") actor.setTexture("motion", v.frame);
+      else if (Number(actor.frame.name) !== v.frame) actor.setFrame(v.frame);
       actor
-        .setTexture("motion", v.frame)
         .setOrigin(0.5, 184 / 192)
         .setPosition(Math.round(v.x), Math.round(v.y))
         .setScale(0.76)
         .setDepth(depth)
-        .setFlipX(!v.leaving)
+        .setFlipX(v.faceLeft)
         .setAlpha(v.alpha)
         .setVisible(true);
-      if (v.c.bought && v.leaving) {
-        const offset = [
-          [10, 56],
-          [17, 47],
-          [12, 48],
-          [14, 50],
-        ][v.index];
-        this.pose(
-          this.purchases[i].setDepth(depth + 0.001),
-          ITEM_FRAME[v.c.kind],
-          v.x + offset[0],
-          v.y - offset[1],
-          0.43,
-          false,
-          v.alpha,
-        );
-      }
     });
     if (s.saleFlash > 0) {
       g.fillStyle(0xffce75, 0.11 * s.saleFlash);

@@ -1,8 +1,16 @@
 # ECHOS — Idle Blacksmith RPG
 
+## 0.8.2 · ECHOS Cozy Medieval Fantasy
+
+[Game](https://bokuran.github.io/ECHOS/) · [Animation Lab](https://bokuran.github.io/ECHOS/?lab=1) · [Direction](docs/ART_DIRECTION.md) · [Inventory and review](docs/ASSET_AUDIT.md) · [Project skill](.agents/skills/echos-art-animation/SKILL.md)
+
+Install with Node 22.12+ and npm install. Use npm run dev -- --port 5189 and visit /?lab=1 for the isolated Phaser lab. Choose the actor, clip, optional comparison and environment. Use the frame buttons, FPS, left-facing and guide controls. No simulation runs in this mode.
+
+Test with npm test, npm run typecheck, npm run build and git diff --check. Browser QA requires Playwright and installed Chrome. With the local server running, run node tests/lab.cjs, node tests/visual.cjs and node tests/browser.cjs. Pass the built index URL as an argument to each script to verify production output. Capture instructions follow below. To reproduce the atlases install sharp, Pillow and numpy and run node tools/motion.cjs at the repository root. Run python tools/previews.py to write the individual animations and contact sheets to screenshots/previews. The shipping build consumes prepacked textures and requires none of the art or browser QA packages.
+
 ## 0.8.1 · Visual checks
 
-Run `npm test`, `npm run typecheck`, `npm run build`. For optional browser checks install Playwright, Chrome and Python imageio-ffmpeg. Start Vite on port 5189 and run `node tests/browser.cjs` and `node tests/visual.cjs`. Both accept a URL. Run `node tests/capture.cjs 1 2 4` to capture four scenes at each speed. TEST_URL and CAPTURE_DIR override the defaults. The fixture supplies stock, resources and gold, sleeps the browser RAF loop and drives Phaser Game.step at 24 Hz, encoding rendered canvas frames and saving timestamps and actor positions. This checks animation at reproducible intervals, not device frame rates.
+Run `npm test`, `npm run typecheck`, `npm run build`. For optional browser checks install Playwright, Chrome and Python imageio-ffmpeg. Start Vite on port 5189 and run `node tests/browser.cjs` and `node tests/visual.cjs`. Both accept a URL. Run `node tests/capture.cjs 1 2 4` to capture four scenes at each speed. TEST_URL and CAPTURE_DIR override the defaults. The fixture cycles visitor appearance IDs and replenishes missing recipe samples for the visitor test and supplies resources and gold, sleeps the browser RAF loop and drives Phaser Game.step at 24 Hz, encoding rendered canvas frames and saving timestamps and actor positions. This checks animation at reproducible intervals, not device frame rates.
 
 ## 0.8.0 • Living World
 

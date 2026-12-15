@@ -57,10 +57,10 @@ test("grip and release match ingot and shelf anchors", () => {
   s.elapsed = 0.46;
   const hit = forgeVisual(s);
   assert(hit.impact);
-  // Lower hammer face in the original 192px cell, relative to Bran’s feet.
-  assert.equal(hit.frame, 12);
-  assert.equal(hit.x + 42, contact.x);
-  assert.equal(hit.y - 67, contact.y);
+  // Lower hammer face in the registered 192px cell, relative to Bran’s feet.
+  assert.equal(hit.frame, 44);
+  assert.equal(hit.x + 57, contact.x);
+  assert.equal(hit.y - 45, contact.y);
   s.phase = "store";
   s.elapsed = 1;
   const item = heldItem(s);

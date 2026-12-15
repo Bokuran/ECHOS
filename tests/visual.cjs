@@ -25,8 +25,8 @@ const assert = require("node:assert/strict");
       const ctx = c.getContext("2d", { willReadFrequently: true });
       ctx.drawImage(pixels, 0, 0);
       const rows = [];
-      for (let i = 0; i < 60; i++) {
-        if ([7, 15, 23].includes(i) || (i >= 42 && i < 48)) continue;
+      for (let i = 0; i < 166; i++) {
+        if ([7, 15, 23, 116].includes(i) || (i >= 46 && i < 48)) continue;
         const rgba = ctx.getImageData(
           (i % 8) * 192,
           Math.floor(i / 8) * 192,
@@ -45,6 +45,26 @@ const assert = require("node:assert/strict");
         rows.push([i, 184 - min]);
       }
       for (const ids of [
+        [
+          64, 65, 66, 67, 80, 81, 82, 83, 121, 122, 123, 124, 138, 139, 140,
+          141,
+        ],
+        [
+          68, 69, 70, 71, 84, 85, 86, 87, 125, 126, 127, 128, 142, 143, 144,
+          145,
+        ],
+        [
+          72, 73, 74, 75, 88, 89, 90, 91, 129, 130, 131, 132, 146, 147, 148,
+          149,
+        ],
+        [
+          76, 77, 78, 79, 92, 93, 94, 95, 133, 134, 135, 136, 150, 151, 152,
+          153,
+        ],
+        [117, 118, 119, 120, 154, 155, 156, 157],
+        [0, 48, 99, 158, 159, 160, 161],
+        [8, 52, 103, 162, 163, 164, 165],
+        [16, 56, 107, 60, 61, 62, 63],
         [24, 25, 26],
         [28, 29, 30, 40],
         [32, 33, 34],
@@ -127,6 +147,28 @@ const assert = require("node:assert/strict");
               "visitor anchor",
             );
           }
+      const smith = a.art.smith;
+      s.craftDestination = "shelf";
+      s.duration = 1;
+      for (const [phase, elapsed, tex] of [
+        ["idle", 0, "motion"],
+        ["walkToFurnace", 0.5, "echos-forge-atlas"],
+        ["stock", 0.96, "motion"],
+        ["store", 0.8, "motion"],
+        ["returnToIdle", 0.4, "echos-forge-atlas"],
+      ]) {
+        Object.assign(s, { phase, elapsed });
+        a.art.draw(s, a.live);
+        check(
+          smith.texture.key === tex &&
+            smith.scaleX === 1 &&
+            smith.originY === (tex === "motion" ? 184 : 172) / 192,
+          "smith texture or anchor " + phase,
+        );
+        const frame = smith.frame;
+        a.art.draw(s, a.live);
+        check(smith.frame === frame, "pose reset");
+      }
       return rows;
     });
     assert.deepEqual(errors, []);

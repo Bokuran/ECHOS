@@ -1,3 +1,9 @@
+# Art production • 0.8.2
+
+The current direction and acceptance table live in docs/ART_DIRECTION.md and docs/ASSET_AUDIT.md. Source PNGs and verbatim English requests are in docs/references/082. The customer portraits come from the supplied four visitors. Workers and fawn use individual crops from the established cast. Bran comes from the owner's original portrait. Generation used the first subject reference, an optional carry or parcel reference for the load, and the original Bran gait or his portrait for style. The 0.8.1 worker and carrying strips remain in use. The original blacksmith walk, tongs, fire and icons remain approved.
+
+The browser uses src/clips.ts, src/forge-art-layout.ts and src/route.ts for presentation. Tool and cargo states share the simulation clock. Backdrop seams are feathered once and worker images are pooled. See the manifest for the current technical checks and the lab for side-by-side comparison. Earlier process notes below describe their respective builds.
+
 # Art production • 0.8
 
 Original PNGs from the owner are preserved in docs/references. The approved room and Bran remain in the original forge textures. Gate and clearing were resized to 960×540 WebP quality 88, with 27% indigo (26,27,79) blended into the forest. The landscape sheet was split into four quadrants with a two-pixel inset and encoded at quality 90.

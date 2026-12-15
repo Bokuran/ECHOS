@@ -1,5 +1,12 @@
 # 0.8.1 · Visual quality and animation
 
+## 0.8.2 · Единый стиль и анимация
+
+- Отдельные фазы походки, оплаты и ухода со свёртком для всех посетителей. Моргание, привязка груза и предметов к позам.
+- Бран поднимает товар к полке. Рабочие собирают и выгружают ресурсы. Охотница подкрадывается, оленёнок бежит.
+- Переработаны иконки, карточки и ширина рабочей области. Добавлена закрытая от обычной навигации лаборатория через ?lab=1.
+- Сохранены экономика и правила. Добавлены проверки клипов и смены атласов в Phaser.
+
 - Normalized visitor gait and idle frames. A FIFO queue outside reserves the doorway until the outgoing customer clears it. Purchase timings and rewards are unchanged.
 - Registered the hammer face, carried goods and delivery endpoints. Expedition sprites now appear along the actual outdoor route only.
 - Introduced stable party positions, shared road coordinates and continuous scenery. The follow view renders nearby parties in depth order. Empty routes no longer spawn an actor.
